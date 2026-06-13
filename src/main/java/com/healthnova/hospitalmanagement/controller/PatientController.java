@@ -3,7 +3,6 @@ package com.healthnova.hospitalmanagement.controller;
 import com.healthnova.hospitalmanagement.entity.Patient;
 import com.healthnova.hospitalmanagement.service.PatientService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,44 +16,47 @@ public class PatientController {
     private PatientService patientService;
 
     @PostMapping
-    public ResponseEntity<Patient> addPatient(
+    public Patient addPatient(
             @RequestBody Patient patient) {
 
-        return ResponseEntity.ok(
-                patientService.addPatient(patient));
+        return patientService.addPatient(patient);
     }
 
     @GetMapping
-    public ResponseEntity<List<Patient>> getAllPatients() {
+    public List<Patient> getAllPatients() {
 
-        return ResponseEntity.ok(
-                patientService.getAllPatients());
+        return patientService.getAllPatients();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Patient> getPatientById(
+    public Patient getPatientById(
             @PathVariable Long id) {
 
-        return ResponseEntity.ok(
-                patientService.getPatientById(id));
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Patient> updatePatient(
-            @PathVariable Long id,
-            @RequestBody Patient patient) {
-
-        return ResponseEntity.ok(
-                patientService.updatePatient(id, patient));
+        return patientService.getPatientById(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deletePatient(
+    public String deletePatient(
             @PathVariable Long id) {
 
-        patientService.deletePatient(id);
+        return patientService.deletePatient(id);
+    }
+    @PutMapping("/{id}")
+    public Patient updatePatient(
+            @PathVariable Long id,
+            @RequestBody Patient patient) {
 
-        return ResponseEntity.ok(
-                "Patient Deleted Successfully");
+        return patientService.updatePatient(
+                id,
+                patient
+        );
+    }
+    @GetMapping("/search")
+    public List<Patient> searchPatients(
+            @RequestParam String name) {
+
+        return patientService.searchPatients(
+                name
+        );
     }
 }

@@ -1,24 +1,37 @@
 package com.healthnova.hospitalmanagement.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "patients")
 public class Patient {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String patientName;
-    private int age;
+    private String patientId;
+
+    private String name;
+
+    private Integer age;
+
     private String gender;
+
     private String phoneNumber;
+
     private String email;
+
     private String address;
-    private String medicalHistory;
-    private String report;
-    private String status;
+
+    private String bloodGroup;
+
+    private LocalDate dateOfBirth;
+
+    private String emergencyContact;
+
+    private LocalDateTime createdAt;
 
     public Patient() {
     }
@@ -31,19 +44,27 @@ public class Patient {
         this.id = id;
     }
 
-    public String getPatientName() {
-        return patientName;
+    public String getPatientId() {
+        return patientId;
     }
 
-    public void setPatientName(String patientName) {
-        this.patientName = patientName;
+    public void setPatientId(String patientId) {
+        this.patientId = patientId;
     }
 
-    public int getAge() {
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Integer getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
 
@@ -79,27 +100,35 @@ public class Patient {
         this.address = address;
     }
 
-    public String getMedicalHistory() {
-        return medicalHistory;
+    public String getBloodGroup() {
+        return bloodGroup;
     }
 
-    public void setMedicalHistory(String medicalHistory) {
-        this.medicalHistory = medicalHistory;
+    public void setBloodGroup(String bloodGroup) {
+        this.bloodGroup = bloodGroup;
     }
 
-    public String getReport() {
-        return report;
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
     }
 
-    public void setReport(String report) {
-        this.report = report;
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
     }
 
-    public String getStatus() {
-        return status;
+    public String getEmergencyContact() {
+        return emergencyContact;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setEmergencyContact(String emergencyContact) {
+        this.emergencyContact = emergencyContact;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }

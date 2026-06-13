@@ -229,6 +229,7 @@ public class UserService {
         }
 
         user.setRole("Admin");
+        user.setVerified(true);
 
         user.setRegisteredAt(
                 LocalDateTime.now()

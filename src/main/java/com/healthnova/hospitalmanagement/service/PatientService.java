@@ -5,6 +5,7 @@ import com.healthnova.hospitalmanagement.repository.PatientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -14,40 +15,95 @@ public class PatientService {
     private PatientRepository patientRepository;
 
     public Patient addPatient(Patient patient) {
-        return patientRepository.save(patient);
+
+        patient.setCreatedAt(
+                LocalDateTime.now()
+        );
+
+        patientRepository.save(patient);
+
+        return patient;
     }
 
     public List<Patient> getAllPatients() {
+
         return patientRepository.findAll();
     }
 
     public Patient getPatientById(Long id) {
+
         return patientRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Patient Not Found"));
+                        new RuntimeException(
+                                "Patient Not Found"
+                        ));
     }
 
-    public Patient updatePatient(Long id, Patient patient) {
+    public String deletePatient(Long id) {
 
-        Patient existingPatient =
+        patientRepository.deleteById(id);
+
+        return "Patient Deleted Successfully";
+    }
+    public Patient updatePatient(
+            Long id,
+            Patient updatedPatient) {
+
+        Patient patient =
                 patientRepository.findById(id)
                         .orElseThrow(() ->
-                                new RuntimeException("Patient Not Found"));
+                                new RuntimeException(
+                                        "Patient Not Found"
+                                ));
 
-        existingPatient.setPatientName(patient.getPatientName());
-        existingPatient.setAge(patient.getAge());
-        existingPatient.setGender(patient.getGender());
-        existingPatient.setPhoneNumber(patient.getPhoneNumber());
-        existingPatient.setEmail(patient.getEmail());
-        existingPatient.setAddress(patient.getAddress());
-        existingPatient.setMedicalHistory(patient.getMedicalHistory());
-        existingPatient.setReport(patient.getReport());
-        existingPatient.setStatus(patient.getStatus());
+        patient.setPatientId(
+                updatedPatient.getPatientId()
+        );
 
-        return patientRepository.save(existingPatient);
+        patient.setName(
+                updatedPatient.getName()
+        );
+
+        patient.setAge(
+                updatedPatient.getAge()
+        );
+
+        patient.setGender(
+                updatedPatient.getGender()
+        );
+
+        patient.setPhoneNumber(
+                updatedPatient.getPhoneNumber()
+        );
+
+        patient.setEmail(
+                updatedPatient.getEmail()
+        );
+
+        patient.setAddress(
+                updatedPatient.getAddress()
+        );
+
+        patient.setBloodGroup(
+                updatedPatient.getBloodGroup()
+        );
+
+        patient.setDateOfBirth(
+                updatedPatient.getDateOfBirth()
+        );
+
+        patient.setEmergencyContact(
+                updatedPatient.getEmergencyContact()
+        );
+
+        return patientRepository.save(patient);
     }
+    public List<Patient> searchPatients(
+            String name) {
 
-    public void deletePatient(Long id) {
-        patientRepository.deleteById(id);
+        return patientRepository
+                .findByNameContainingIgnoreCase(
+                        name
+                );
     }
 }
