@@ -1,72 +1,99 @@
-Hospital Management System
+# HealthNova Hospital Management System
 
-Overview
+## Overview
 
-Hospital Management System is a Spring Boot based backend application designed to manage users, authentication, and hospital-related operations.
+HealthNova Hospital Management System is a full-stack hospital management application designed to manage patients, doctors, appointments, billing, pharmacy, laboratory records, and administrative operations.
 
-Technologies Used
+The backend is built using Spring Boot and secured with JWT Authentication and Role-Based Access Control.
 
+---
+
+## Technologies Used
+
+### Backend
 - Java
 - Spring Boot
 - Spring Security
 - JWT Authentication
+- Spring Data JPA
 - MySQL
 - Maven
-- BCrypt Password Encryption
 
-Features
+### Frontend
+- React
+- Vite
+- Axios
+- Tailwind CSS
 
-User Authentication
+---
 
+## Completed Modules
+
+### Authentication Module
 - User Registration
 - Email Verification OTP
-- Login with JWT
-- Refresh Token
+- Login
 - Forgot Password
 - Reset Password
 - Change Password
+- JWT Authentication
 
-Admin Features
-
+### Admin Module
 - Create First Admin
 - Admin Existence Check
+- Role-Based Access Control
 
-User Management
+### Patient Module
+- Add Patient
+- Get All Patients
+- Get Patient By ID
+- Update Patient
+- Delete Patient
+- Search Patient
 
-- Get All Users
-- Update User
-- Delete User
+### Patient Information
+- Patient ID
+- Name
+- Age
+- Gender
+- Phone Number
+- Email
+- Address
+- Blood Group
+- Date Of Birth
+- Emergency Contact
+- Created At
 
-Security
+---
+
+## Security Features
 
 - JWT Access Token
 - JWT Refresh Token
-- BCrypt Password Hashing
-- Role Based Authentication
+- BCrypt Password Encryption
+- Role-Based Authorization
+- Spring Security
 
-API Modules
+---
 
-- Authentication Module
-- User Management Module
-- Admin Module
+## Upcoming Modules
 
-Run Project
+- Doctor Management
+- Appointment Management
+- Billing System
+- Laboratory Management
+- Pharmacy Management
+- Reports & Analytics
 
-Clone Repository
+---
 
-git clone https://github.com/mizba786/Hospital-Management-System.git
+## API Base URL
 
-Configure Database
-
-Update application.properties with your MySQL credentials.
-
-Run Application
-
-mvn spring-boot:run
-
-Application runs on:
 http://localhost:8080
 
-Author
+---
+
+## Author
 
 Mizba
+B.Tech Student
