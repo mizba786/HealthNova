@@ -97,4 +97,107 @@ Doctor Dashboard
 - COMPLETED
 - CANCELLED
 
+ ### Billing Module
+
+- Generate Bill
+- View All Bills
+- Get Bill By ID
+- Update Bill
+- Delete Bill
+- Billing Dashboard
+- Total Bills Count
+- Paid Bills Count
+- Pending Bills Count
+- Today's Revenue
+- Monthly Revenue
+- PDF Invoice Generation
+
+### Billing Statuses
+
+- PAID
+- PENDING
+- UNPAID
+
+
+### Prescription Module
+
+- Create Prescription
+- View All Prescriptions
+- Get Prescription By ID
+- Update Prescription
+- Delete Prescription
+- Search By Patient Name
+- Search By Doctor Name
+- Search By Prescription ID
+- Prescription Dashboard
+- Today's Prescriptions Count
+- Prescription PDF Generation
+
+Pharmacy Module
+
+- Add Medicine
+- View All Medicines
+- Get Medicine By ID
+- Update Medicine
+- Delete Medicine
+- Search Medicine By Name
+- Available Stock Tracking
+- Low Stock Alert
+- Expired Medicines Alert
+- Pharmacy Dashboard
+
+Pharmacy Dashboard
+
+- Total Medicines
+- Available Stock
+- Low Stock Medicines
+- Expired Medicines
+
+  Reports Module
+
+Dashboard Analytics
+
+- Total Patients
+- Total Doctors
+- Total Appointments
+- Total Bills
+- Total Revenue
+- Total Prescriptions
+- Total Medicines
+
+Appointment Reports
+
+- Today's Appointments
+- Completed Appointments
+- Pending Appointments
+- Cancelled Appointments
+
+Revenue Reports
+
+- Today's Revenue
+- Monthly Revenue
+- Yearly Revenue
+
+Pharmacy Reports
+
+- Low Stock Medicines
+- Expired Medicines
+
+Prescription Reports
+
+- Today's Prescriptions
+
+PDF Export
+
+- Hospital Analytics Report PDF
+- Generated Date
+- Hospital Header
+- Revenue Summary
+- Appointment Summary
+- Prescription Summary
+- Pharmacy Summary
+- Authorized Signature Section
+- Footer Section
+
+- 
 HealthNova Hospital Management System is a full-stack hospital management application designed to manage patients, doctors, appointments, billing, pharmacy, laboratory records, and administrative operations. The system includes JWT Authentication, Role-Based Access Control, Patient Management, Doctor Management, Dashboard Analytics, and secure REST APIs built using Spring Boot and MySQL.
