@@ -20,4 +20,9 @@ public interface BillRepository
 
     long countByBillDate(LocalDate billDate);
     List<Bill> findAll();
+    List<Bill> findByBillDate(LocalDate billDate);
+
+    List<Bill> findByBillDateBetween(
+            LocalDate startDate,
+            LocalDate endDate);
 }
