@@ -5,6 +5,7 @@ import com.healthnova.hospitalmanagement.repository.DoctorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -13,49 +14,104 @@ public class DoctorService {
     @Autowired
     private DoctorRepository doctorRepository;
 
-    // ADD DOCTOR
     public Doctor addDoctor(Doctor doctor) {
+
+        doctor.setCreatedAt(
+                LocalDateTime.now()
+        );
+
         return doctorRepository.save(doctor);
     }
 
-    // GET ALL DOCTORS
     public List<Doctor> getAllDoctors() {
+
         return doctorRepository.findAll();
     }
 
-    // GET DOCTOR BY ID
     public Doctor getDoctorById(Long id) {
+
         return doctorRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Doctor Not Found"));
+                        new RuntimeException(
+                                "Doctor Not Found"
+                        ));
     }
 
-    // UPDATE DOCTOR
-    public Doctor updateDoctor(Long id, Doctor doctor) {
+    public Doctor updateDoctor(
+            Long id,
+            Doctor updatedDoctor) {
 
-        Doctor existingDoctor =
+        Doctor doctor =
                 doctorRepository.findById(id)
                         .orElseThrow(() ->
-                                new RuntimeException("Doctor Not Found"));
+                                new RuntimeException(
+                                        "Doctor Not Found"
+                                ));
 
-        existingDoctor.setDoctorName(doctor.getDoctorName());
-        existingDoctor.setDepartment(doctor.getDepartment());
-        existingDoctor.setSpecialization(doctor.getSpecialization());
-        existingDoctor.setQualification(doctor.getQualification());
-        existingDoctor.setExperience(doctor.getExperience());
-        existingDoctor.setPhoneNumber(doctor.getPhoneNumber());
-        existingDoctor.setEmail(doctor.getEmail());
-        existingDoctor.setConsultationFee(doctor.getConsultationFee());
-        existingDoctor.setGender(doctor.getGender());
-        existingDoctor.setAddress(doctor.getAddress());
-        existingDoctor.setSchedule(doctor.getSchedule());
-        existingDoctor.setStatus(doctor.getStatus());
+        doctor.setDoctorId(
+                updatedDoctor.getDoctorId()
+        );
 
-        return doctorRepository.save(existingDoctor);
+        doctor.setName(
+                updatedDoctor.getName()
+        );
+
+        doctor.setSpecialization(
+                updatedDoctor.getSpecialization()
+        );
+
+        doctor.setQualification(
+                updatedDoctor.getQualification()
+        );
+
+        doctor.setExperience(
+                updatedDoctor.getExperience()
+        );
+
+        doctor.setGender(
+                updatedDoctor.getGender()
+        );
+
+        doctor.setPhoneNumber(
+                updatedDoctor.getPhoneNumber()
+        );
+
+        doctor.setEmail(
+                updatedDoctor.getEmail()
+        );
+
+        doctor.setDepartment(
+                updatedDoctor.getDepartment()
+        );
+
+        doctor.setConsultationFee(
+                updatedDoctor.getConsultationFee()
+        );
+
+        doctor.setAvailability(
+                updatedDoctor.getAvailability()
+        );
+
+        doctor.setAddress(
+                updatedDoctor.getAddress()
+        );
+
+        return doctorRepository.save(doctor);
     }
 
-    // DELETE DOCTOR
-    public void deleteDoctor(Long id) {
+    public String deleteDoctor(Long id) {
+
         doctorRepository.deleteById(id);
+
+        return "Doctor Deleted Successfully";
+    }
+
+    public List<Doctor> searchDoctor(
+            String name) {
+
+        return doctorRepository
+                .findByNameContainingIgnoreCase(
+                        name
+                );
     }
 }

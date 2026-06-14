@@ -1,27 +1,47 @@
 package com.healthnova.hospitalmanagement.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "doctors")
+@Table(name = "doctor")
 public class Doctor {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String doctorName;
-    private String department;
+    private String doctorId;
+
+    private String name;
+
     private String specialization;
+
     private String qualification;
-    private int experience;
-    private String phoneNumber;
-    private String email;
-    private double consultationFee;
+
+    private Integer experience;
+
     private String gender;
+
+    private String phoneNumber;
+
+    @Column(unique = true)
+    private String email;
+
+    private String department;
+
+    private Double consultationFee;
+
+    private String availability;
+
     private String address;
-    private String schedule;
-    private String status;
+
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void prePersist() {
+        this.createdAt = LocalDateTime.now();
+    }
 
     public Doctor() {
     }
@@ -34,20 +54,20 @@ public class Doctor {
         this.id = id;
     }
 
-    public String getDoctorName() {
-        return doctorName;
+    public String getDoctorId() {
+        return doctorId;
     }
 
-    public void setDoctorName(String doctorName) {
-        this.doctorName = doctorName;
+    public void setDoctorId(String doctorId) {
+        this.doctorId = doctorId;
     }
 
-    public String getDepartment() {
-        return department;
+    public String getName() {
+        return name;
     }
 
-    public void setDepartment(String department) {
-        this.department = department;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getSpecialization() {
@@ -66,12 +86,20 @@ public class Doctor {
         this.qualification = qualification;
     }
 
-    public int getExperience() {
+    public Integer getExperience() {
         return experience;
     }
 
-    public void setExperience(int experience) {
+    public void setExperience(Integer experience) {
         this.experience = experience;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
     public String getPhoneNumber() {
@@ -90,20 +118,28 @@ public class Doctor {
         this.email = email;
     }
 
-    public double getConsultationFee() {
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public Double getConsultationFee() {
         return consultationFee;
     }
 
-    public void setConsultationFee(double consultationFee) {
+    public void setConsultationFee(Double consultationFee) {
         this.consultationFee = consultationFee;
     }
 
-    public String getGender() {
-        return gender;
+    public String getAvailability() {
+        return availability;
     }
 
-    public void setGender(String gender) {
-        this.gender = gender;
+    public void setAvailability(String availability) {
+        this.availability = availability;
     }
 
     public String getAddress() {
@@ -114,19 +150,11 @@ public class Doctor {
         this.address = address;
     }
 
-    public String getSchedule() {
-        return schedule;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setSchedule(String schedule) {
-        this.schedule = schedule;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }
