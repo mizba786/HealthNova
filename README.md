@@ -75,7 +75,8 @@ Doctor Dashboard
 - Dashboard Statistics API
 
 
- ### Appointment Module
+### Appointment Module
+
 - Create Appointment
 - Get All Appointments
 - Get Appointment By ID
@@ -84,7 +85,10 @@ Doctor Dashboard
 - Search By Patient Name
 - Search By Doctor Name
 - Search By Appointment ID
+- Search By Status
+- Search By Date
 - Appointment Dashboard
+- Duplicate Slot Validation
 
 ### Appointment Statuses
 - PENDING
