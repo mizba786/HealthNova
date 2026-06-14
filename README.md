@@ -199,5 +199,39 @@ PDF Export
 - Authorized Signature Section
 - Footer Section
 
-- 
+  Lab Management Module
+
+Lab Test Management
+
+- Create Lab Test
+- View All Lab Tests
+- Get Lab Test By ID
+- Update Lab Test
+- Delete Lab Test
+
+Search Features
+
+- Search By Patient Name
+- Search By Test Name
+
+Lab Dashboard
+
+- Total Tests
+- Pending Tests
+- Completed Tests
+- Today's Tests
+
+Lab Report PDF
+
+- HealthNova Hospital Header
+- Patient Details
+- Doctor Details
+- Test Details
+- Test Result
+- Test Status
+- Generated Date
+- Authorized Signature
+- Footer Section
+
+
 HealthNova Hospital Management System is a full-stack hospital management application designed to manage patients, doctors, appointments, billing, pharmacy, laboratory records, and administrative operations. The system includes JWT Authentication, Role-Based Access Control, Patient Management, Doctor Management, Dashboard Analytics, and secure REST APIs built using Spring Boot and MySQL.
