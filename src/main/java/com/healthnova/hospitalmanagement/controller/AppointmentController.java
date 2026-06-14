@@ -1,13 +1,11 @@
 package com.healthnova.hospitalmanagement.controller;
-
+import java.util.List;
 import com.healthnova.hospitalmanagement.entity.Appointment;
 import com.healthnova.hospitalmanagement.service.AppointmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.healthnova.hospitalmanagement.dto.AppointmentDashboardResponse;
-
-import java.util.List;
-
+import java.time.LocalDate;
 @RestController
 @RequestMapping("/api/appointments")
 public class AppointmentController {
@@ -75,5 +73,17 @@ public class AppointmentController {
     public AppointmentDashboardResponse getDashboard() {
 
         return appointmentService.getDashboardData();
+    }
+    @GetMapping("/status")
+    public List<Appointment> searchByStatus(
+            @RequestParam String status) {
+
+        return appointmentService.searchByStatus(status);
+    }
+    @GetMapping("/date")
+    public List<Appointment> searchByDate(
+            @RequestParam LocalDate date) {
+
+        return appointmentService.searchByDate(date);
     }
 }

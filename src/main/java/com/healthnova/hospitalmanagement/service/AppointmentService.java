@@ -15,9 +15,18 @@ public class AppointmentService {
     private AppointmentRepository appointmentRepository;
 
     public Appointment saveAppointment(Appointment appointment) {
+
+        if (appointmentRepository
+                .existsByDoctorIdAndAppointmentDateAndAppointmentTime(
+                        appointment.getDoctorId(),
+                        appointment.getAppointmentDate(),
+                        appointment.getAppointmentTime())) {
+
+            throw new RuntimeException("Slot already booked");
+        }
+
         return appointmentRepository.save(appointment);
     }
-
     public List<Appointment> getAllAppointments() {
         return appointmentRepository.findAll();
     }
@@ -111,5 +120,11 @@ public class AppointmentService {
                         LocalDate.now()));
 
         return response;
+    }
+    public List<Appointment> searchByStatus(String status) {
+        return appointmentRepository.findByStatus(status);
+    }
+    public List<Appointment> searchByDate(LocalDate appointmentDate) {
+        return appointmentRepository.findByAppointmentDate(appointmentDate);
     }
 }
