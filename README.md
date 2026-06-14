@@ -1,35 +1,7 @@
-# HealthNova Hospital Management System
+Completed Modules
 
-## Overview
+Authentication Module
 
-HealthNova Hospital Management System is a full-stack hospital management application designed to manage patients, doctors, appointments, billing, pharmacy, laboratory records, and administrative operations.
-
-The backend is built using Spring Boot and secured with JWT Authentication and Role-Based Access Control.
-
----
-
-## Technologies Used
-
-### Backend
-- Java
-- Spring Boot
-- Spring Security
-- JWT Authentication
-- Spring Data JPA
-- MySQL
-- Maven
-
-### Frontend
-- React
-- Vite
-- Axios
-- Tailwind CSS
-
----
-
-## Completed Modules
-
-### Authentication Module
 - User Registration
 - Email Verification OTP
 - Login
@@ -38,12 +10,14 @@ The backend is built using Spring Boot and secured with JWT Authentication and R
 - Change Password
 - JWT Authentication
 
-### Admin Module
+Admin Module
+
 - Create First Admin
 - Admin Existence Check
 - Role-Based Access Control
 
-### Patient Module
+Patient Module
+
 - Add Patient
 - Get All Patients
 - Get Patient By ID
@@ -51,8 +25,9 @@ The backend is built using Spring Boot and secured with JWT Authentication and R
 - Delete Patient
 - Search Patient
 
-### Patient Information
-- Patient ID
+Patient Information
+
+- Patient ID Generation
 - Name
 - Age
 - Gender
@@ -64,36 +39,51 @@ The backend is built using Spring Boot and secured with JWT Authentication and R
 - Emergency Contact
 - Created At
 
----
+Patient Medical Information
 
-## Security Features
+- Allergies
+- Medical History
+- Chronic Diseases
+- Current Medications
 
-- JWT Access Token
-- JWT Refresh Token
-- BCrypt Password Encryption
-- Role-Based Authorization
-- Spring Security
+Patient Dashboard
 
----
+- Total Patients
+- Male Patients
+- Female Patients
+- Patients Added Today
+- Patients Added This Month
+- Blood Group Distribution
+- Dashboard Statistics API
 
-## Upcoming Modules
+Doctor Module
 
-- Doctor Management
+- Add Doctor
+- Get All Doctors
+- Get Doctor By ID
+- Update Doctor
+- Delete Doctor
+- Search Doctor
+
+Doctor Dashboard
+
+- Total Doctors
+- Male Doctors
+- Female Doctors
+- Doctors Added Today
+- Doctors Added This Month
+- Dashboard Statistics API
+
+
+-  Upcoming Modules
+
 - Appointment Management
 - Billing System
 - Laboratory Management
 - Pharmacy Management
 - Reports & Analytics
+- Inventory Management
+- Staff Management
+- Notification System
 
----
-
-## API Base URL
-
-http://localhost:8080
-
----
-
-## Author
-
-Mizba
-B.Tech Student
+HealthNova Hospital Management System is a full-stack hospital management application designed to manage patients, doctors, appointments, billing, pharmacy, laboratory records, and administrative operations. The system includes JWT Authentication, Role-Based Access Control, Patient Management, Doctor Management, Dashboard Analytics, and secure REST APIs built using Spring Boot and MySQL.
