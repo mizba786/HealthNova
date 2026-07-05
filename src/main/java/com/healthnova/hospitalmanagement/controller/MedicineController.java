@@ -3,92 +3,80 @@ package com.healthnova.hospitalmanagement.controller;
 import com.healthnova.hospitalmanagement.entity.Medicine;
 import com.healthnova.hospitalmanagement.service.MedicineService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.healthnova.hospitalmanagement.dto.PharmacyDashboardResponse;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/medicines")
+@CrossOrigin("*")
 public class MedicineController {
 
     @Autowired
     private MedicineService medicineService;
 
+    // Add Medicine
     @PostMapping
-    public Medicine createMedicine(
+    public ResponseEntity<?> addMedicine(
             @RequestBody Medicine medicine) {
 
-        return medicineService.saveMedicine(medicine);
+        return ResponseEntity.ok(
+                medicineService.addMedicine(medicine)
+        );
     }
 
+    // View All Medicines
     @GetMapping
-    public List<Medicine> getAllMedicines() {
+    public ResponseEntity<?> getAllMedicines() {
 
-        return medicineService.getAllMedicines();
+        return ResponseEntity.ok(
+                medicineService.getAllMedicines()
+        );
     }
 
-    @GetMapping("/{id}")
-    public Medicine getMedicineById(
-            @PathVariable Long id) {
+    // View Single Medicine
+    @GetMapping("/{medicineId}")
+    public ResponseEntity<?> getMedicine(
+            @PathVariable String medicineId) {
 
-        return medicineService.getMedicineById(id);
+        return ResponseEntity.ok(
+                medicineService.getMedicine(
+                        medicineId
+                )
+        );
     }
 
-    @PutMapping("/{id}")
-    public Medicine updateMedicine(
-            @PathVariable Long id,
+    // Update Medicine
+    @PutMapping("/{medicineId}")
+    public ResponseEntity<?> updateMedicine(
+            @PathVariable String medicineId,
             @RequestBody Medicine medicine) {
 
-        return medicineService.updateMedicine(id, medicine);
+        return ResponseEntity.ok(
+                medicineService.updateMedicine(
+                        medicineId,
+                        medicine
+                )
+        );
     }
 
-    @DeleteMapping("/{id}")
-    public String deleteMedicine(
-            @PathVariable Long id) {
+    // Search Medicine
+    @GetMapping("/search/{medicineName}")
+    public ResponseEntity<?> searchMedicine(
+            @PathVariable String medicineName) {
 
-        medicineService.deleteMedicine(id);
-
-        return "Medicine deleted successfully";
+        return ResponseEntity.ok(
+                medicineService.searchMedicine(
+                        medicineName
+                )
+        );
     }
 
-    @GetMapping("/search")
-    public List<Medicine> searchMedicine(
-            @RequestParam String medicineName) {
-
-        return medicineService
-                .searchByMedicineName(medicineName);
-    }
-
-    @GetMapping("/available-stock")
-    public long getAvailableStock() {
-
-        return medicineService
-                .getAvailableStockCount();
-    }
-
+    // Low Stock Medicines
     @GetMapping("/low-stock")
-    public long getLowStock() {
+    public ResponseEntity<?> lowStockMedicines() {
 
-        return medicineService
-                .getLowStockCount();
-    }
-
-    @GetMapping("/expired")
-    public long getExpiredMedicines() {
-
-        return medicineService
-                .getExpiredMedicinesCount();
-    }
-
-    @GetMapping("/total")
-    public long getTotalMedicines() {
-
-        return medicineService
-                .getTotalMedicinesCount();
-    }
-    @GetMapping("/dashboard")
-    public PharmacyDashboardResponse getDashboard() {
-
-        return medicineService.getDashboardData();
+        return ResponseEntity.ok(
+                medicineService.getLowStockMedicines()
+        );
     }
 }

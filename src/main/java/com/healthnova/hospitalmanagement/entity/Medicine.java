@@ -3,9 +3,9 @@ package com.healthnova.hospitalmanagement.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "medicines")
 public class Medicine {
 
     @Id
@@ -13,21 +13,38 @@ public class Medicine {
     private Long id;
 
     private String medicineId;
+
     private String medicineName;
+
     private String category;
-    private Integer quantity;
+
+    private String manufacturer;
+
     private Double price;
-    private LocalDate expiryDate;
+
+    private Integer stockQuantity;
+
+
+
+    private String status;
+
+    private LocalDateTime createdAt;
 
     public Medicine() {
     }
 
-    public Long getId() {
-        return id;
+    @PrePersist
+    public void prePersist() {
+
+        this.createdAt = LocalDateTime.now();
+
+        if (this.status == null) {
+            this.status =  "ACTIVE";
+        }
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public Long getId() {
+        return id;
     }
 
     public String getMedicineId() {
@@ -54,12 +71,12 @@ public class Medicine {
         this.category = category;
     }
 
-    public Integer getQuantity() {
-        return quantity;
+    public String getManufacturer() {
+        return manufacturer;
     }
 
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
     }
 
     public Double getPrice() {
@@ -70,11 +87,25 @@ public class Medicine {
         this.price = price;
     }
 
-    public LocalDate getExpiryDate() {
-        return expiryDate;
+    public Integer getStockQuantity() {
+        return stockQuantity;
     }
 
-    public void setExpiryDate(LocalDate expiryDate) {
-        this.expiryDate = expiryDate;
+    public void setStockQuantity(Integer stockQuantity) {
+        this.stockQuantity = stockQuantity;
+    }
+
+
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 }

@@ -4,28 +4,55 @@ import com.healthnova.hospitalmanagement.entity.Appointment;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 
 public interface AppointmentRepository
         extends JpaRepository<Appointment, Long> {
 
-    List<Appointment> findByPatientNameContainingIgnoreCase(String patientName);
+    Appointment findByAppointmentId(
+            String appointmentId
+    );
 
-    List<Appointment> findByDoctorNameContainingIgnoreCase(String doctorName);
+    long countByAppointmentDate(
+            LocalDate appointmentDate
+    );
 
-    List<Appointment> findByAppointmentIdContainingIgnoreCase(String appointmentId);
+    long countByAppointmentDateAfter(
+            LocalDate appointmentDate
+    );
 
-    List<Appointment> findByStatus(String status);
+    List<Appointment> findByPatientId(
+            String patientId
+    );
+    List<Appointment> findByDoctorName(
+            String doctorName
+    );
+    List<Appointment> findDistinctByDoctorName(
+            String doctorName
+    );
+    long countByDoctorNameAndAppointmentDate(
+            String doctorName,
+            LocalDate appointmentDate
+    );
 
-    List<Appointment> findByAppointmentDate(LocalDate appointmentDate);
+    long countByDoctorNameAndAppointmentDateAfter(
+            String doctorName,
+            LocalDate appointmentDate
+    );
 
+    long countByDoctorNameAndStatus(
+            String doctorName,
+            String status
+    );
+    List<Appointment> findByDoctorIdAndAppointmentDate(
+            String doctorId,
+            LocalDate appointmentDate
+    );
     long countByStatus(String status);
 
-    long countByAppointmentDate(LocalDate appointmentDate);
+    long countByStatusAndAppointmentDate(
+            String status,
+            LocalDate appointmentDate
+    );
 
-    boolean existsByDoctorIdAndAppointmentDateAndAppointmentTime(
-            String doctorId,
-            LocalDate appointmentDate,
-            LocalTime appointmentTime);
 }

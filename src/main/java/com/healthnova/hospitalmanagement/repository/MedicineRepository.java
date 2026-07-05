@@ -3,17 +3,22 @@ package com.healthnova.hospitalmanagement.repository;
 import com.healthnova.hospitalmanagement.entity.Medicine;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.time.LocalDate;
 import java.util.List;
 
 public interface MedicineRepository
         extends JpaRepository<Medicine, Long> {
 
-    List<Medicine> findByMedicineNameContainingIgnoreCase(String medicineName);
+    Medicine findByMedicineId(String medicineId);
 
-    long countByQuantityGreaterThan(int quantity);
+    Medicine findByMedicineName(String medicineName);
 
-    long countByQuantityLessThanEqual(int quantity);
+    List<Medicine> findByMedicineNameContainingIgnoreCase(
+            String medicineName
+    );
 
-    long countByExpiryDateBefore(LocalDate date);
+    boolean existsByMedicineName(String medicineName);
+    List<Medicine> findByStatus(String status);
+    boolean existsByMedicineNameIgnoreCase(String medicineName);
+    List<Medicine> findByStockQuantityLessThan(Integer stockQuantity);
+    List<Medicine> findByStockQuantity(Integer stockQuantity);
 }

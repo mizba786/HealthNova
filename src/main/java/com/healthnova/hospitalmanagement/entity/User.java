@@ -1,55 +1,59 @@
 package com.healthnova.hospitalmanagement.entity;
-
-import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
-import java.time.LocalDateTime;
+import com.healthnova.hospitalmanagement.dto.VerifyOtpRequest;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDateTime;
+
 @Entity
+@Table(name = "users")
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String resetOtp;
-    private String registrationOtp;
-    private boolean verified = false;
-    private LocalDateTime otpExpiry;
-
 
     @NotBlank(message = "Name is required")
     private String name;
 
-    @Email(message = "Invalid email format")
-    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid format email")
+    @Column(unique = true)
     private String email;
 
     @NotBlank(message = "Phone Number is required")
+    @Column(unique = true)
     private String phoneNumber;
-
+    @NotBlank(message = "Password is Required")
     @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
-    
 
     private String role;
+
+    private boolean verified;
+
+    private boolean active;
+
+    private String registrationOtp;
+
+    private String resetOtp;
+
+    private LocalDateTime otpExpiry;
 
     private LocalDateTime registeredAt;
 
     public User() {
     }
 
-    public Long getId() {
-        return id;
+    @PrePersist
+    public void prePersist() {
+        this.registeredAt = LocalDateTime.now();
+        this.active = true;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public Long getId() {
+        return id;
     }
 
     public String getName() {
@@ -92,20 +96,20 @@ public class User {
         this.role = role;
     }
 
-    public LocalDateTime getRegisteredAt() {
-        return registeredAt;
+    public boolean isVerified() {
+        return verified;
     }
 
-    public void setRegisteredAt(LocalDateTime registeredAt) {
-        this.registeredAt = registeredAt;
+    public void setVerified(boolean verified) {
+        this.verified = verified;
     }
 
-    public String getResetOtp() {
-        return resetOtp;
+    public boolean isActive() {
+        return active;
     }
 
-    public void setResetOtp(String resetOtp) {
-        this.resetOtp = resetOtp;
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public String getRegistrationOtp() {
@@ -116,6 +120,14 @@ public class User {
         this.registrationOtp = registrationOtp;
     }
 
+    public String getResetOtp() {
+        return resetOtp;
+    }
+
+    public void setResetOtp(String resetOtp) {
+        this.resetOtp = resetOtp;
+    }
+
     public LocalDateTime getOtpExpiry() {
         return otpExpiry;
     }
@@ -123,11 +135,12 @@ public class User {
     public void setOtpExpiry(LocalDateTime otpExpiry) {
         this.otpExpiry = otpExpiry;
     }
-    public boolean isVerified() {
-        return verified;
-    }
 
-    public void setVerified(boolean verified) {
-        this.verified = verified;
+    public LocalDateTime getRegisteredAt() {
+        return registeredAt;
     }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    
 }

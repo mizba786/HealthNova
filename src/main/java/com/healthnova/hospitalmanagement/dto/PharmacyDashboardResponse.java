@@ -3,9 +3,19 @@ package com.healthnova.hospitalmanagement.dto;
 public class PharmacyDashboardResponse {
 
     private long totalMedicines;
-    private long availableStock;
+
+    private long availableMedicines;
+
+    private long outOfStockMedicines;
+
     private long lowStockMedicines;
-    private long expiredMedicines;
+
+    private long pendingPrescriptions;
+
+    private long dispensedPrescriptions;
+
+    public PharmacyDashboardResponse() {
+    }
 
     public long getTotalMedicines() {
         return totalMedicines;
@@ -15,12 +25,20 @@ public class PharmacyDashboardResponse {
         this.totalMedicines = totalMedicines;
     }
 
-    public long getAvailableStock() {
-        return availableStock;
+    public long getAvailableMedicines() {
+        return availableMedicines;
     }
 
-    public void setAvailableStock(long availableStock) {
-        this.availableStock = availableStock;
+    public void setAvailableMedicines(long availableMedicines) {
+        this.availableMedicines = availableMedicines;
+    }
+
+    public long getOutOfStockMedicines() {
+        return outOfStockMedicines;
+    }
+
+    public void setOutOfStockMedicines(long outOfStockMedicines) {
+        this.outOfStockMedicines = outOfStockMedicines;
     }
 
     public long getLowStockMedicines() {
@@ -31,11 +49,19 @@ public class PharmacyDashboardResponse {
         this.lowStockMedicines = lowStockMedicines;
     }
 
-    public long getExpiredMedicines() {
-        return expiredMedicines;
+    public long getPendingPrescriptions() {
+        return pendingPrescriptions;
     }
 
-    public void setExpiredMedicines(long expiredMedicines) {
-        this.expiredMedicines = expiredMedicines;
+    public void setPendingPrescriptions(long pendingPrescriptions) {
+        this.pendingPrescriptions = pendingPrescriptions;
+    }
+
+    public long getDispensedPrescriptions() {
+        return dispensedPrescriptions;
+    }
+
+    public void setDispensedPrescriptions(long dispensedPrescriptions) {
+        this.dispensedPrescriptions = dispensedPrescriptions;
     }
 }

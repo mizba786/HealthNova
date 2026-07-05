@@ -1,116 +1,25 @@
 package com.healthnova.hospitalmanagement.controller;
+import com.healthnova.hospitalmanagement.dto.ForgotPasswordRequest;
 import com.healthnova.hospitalmanagement.dto.AuthResponse;
+import com.healthnova.hospitalmanagement.dto.LoginRequest;
 import com.healthnova.hospitalmanagement.entity.User;
 import com.healthnova.hospitalmanagement.service.UserService;
-import com.healthnova.hospitalmanagement.dto.RefreshTokenRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
+import com.healthnova.hospitalmanagement.dto.VerifyOtpRequest;
 import com.healthnova.hospitalmanagement.dto.ChangePasswordRequest;
-
-import java.util.Map;
+import com.healthnova.hospitalmanagement.dto.ResetPasswordRequest;
+import com.healthnova.hospitalmanagement.dto.RefreshTokenRequest;
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/auth")
 @CrossOrigin("*")
 public class UserController {
 
     @Autowired
     private UserService userService;
 
-    // REGISTER USER
-    @PostMapping("/register")
-    public ResponseEntity<?> registerUser(
-            @Valid @RequestBody User user) {
-
-        try {
-            return ResponseEntity.ok(
-                    userService.registerUser(user)
-            );
-        } catch (Exception e) {
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-        }
-    }
-
-    // LOGIN USER
-    @PostMapping("/login")
-    public ResponseEntity<?> loginUser(@RequestBody User user) {
-
-        try {
-            AuthResponse response =
-                    userService.loginAndGenerateToken(
-                            user.getEmail(),
-                            user.getPhoneNumber(),
-                            user.getPassword()
-                    );
-
-            return ResponseEntity.ok(response);
-
-
-        } catch (Exception e) {
-
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-        }
-    }
-
-    // FORGOT PASSWORD
-    @PostMapping("/forgot-password")
-    public ResponseEntity<?> forgotPassword(
-            @RequestParam String email) {
-
-        try {
-
-            return ResponseEntity.ok(
-                    userService.forgotPassword(email)
-            );
-
-        } catch (Exception e) {
-
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-        }
-    }
-    @PostMapping("/verify-otp")
-    public ResponseEntity<?> verifyOtp(
-            @RequestBody Map<String, String> data) {
-
-        try {
-
-            return ResponseEntity.ok(
-                    userService.verifyOtp(
-                            data.get("email"),
-                            data.get("otp")
-                    )
-            );
-
-        } catch (Exception e) {
-
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-        }
-    }
-    // GET ALL USERS
-    @PostMapping("/reset-password")
-    public ResponseEntity<?> resetPassword(
-            @RequestBody Map<String, String> data) {
-
-        try {
-
-            return ResponseEntity.ok(
-                    userService.resetPassword(
-                            data.get("email"),
-                            data.get("newPassword")
-                    )
-            );
-
-        } catch (Exception e) {
-
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-        }
-    }
+    // Check Super Admin Exists
     @GetMapping("/admin-exists")
     public ResponseEntity<?> adminExists() {
 
@@ -118,6 +27,8 @@ public class UserController {
                 userService.adminExists()
         );
     }
+
+    // Create First Super Admin
     @PostMapping("/create-first-admin")
     public ResponseEntity<?> createFirstAdmin(
             @RequestBody User user) {
@@ -130,42 +41,90 @@ public class UserController {
 
         } catch (Exception e) {
 
+            return ResponseEntity
+                    .badRequest()
+                    .body(e.getMessage());
+        }
+    }
+
+    // Login
+    @PostMapping("/login")
+    public ResponseEntity<?> login(
+            @RequestBody LoginRequest request) {
+
+        try {
+
+            AuthResponse response =
+                    userService.login(
+                            request.getEmail(),
+                            request.getPassword()
+                    );
+
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(e.getMessage());
+        }
+    }
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(
+            @RequestBody ForgotPasswordRequest request) {
+
+        try {
+
+            return ResponseEntity.ok(
+                    userService.forgotPassword(
+                            request.getEmail()
+                    )
+            );
+
+        } catch (Exception e) {
+
             return ResponseEntity.badRequest()
                     .body(e.getMessage());
         }
     }
-    @GetMapping
-    public ResponseEntity<?> getAllUsers() {
+    @PostMapping("/verify-otp")
+    public ResponseEntity<?> verifyOtp(
+            @RequestBody VerifyOtpRequest request) {
 
-        return ResponseEntity.ok(
-                userService.getAllUsers()
-        );
+        try {
+
+            return ResponseEntity.ok(
+                    userService.verifyOtp(
+                            request.getEmail(),
+                            request.getOtp()
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(
+            @RequestBody ResetPasswordRequest request) {
 
-    // UPDATE USER
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateUser(
-            @PathVariable Long id,
-            @RequestBody User user) {
+        try {
 
-        return ResponseEntity.ok(
-                userService.updateUser(id, user)
-        );
+            return ResponseEntity.ok(
+                    userService.resetPassword(
+                            request.getEmail(),
+                            request.getNewPassword()
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
-
-
-    // DELETE USER
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteUser(
-            @PathVariable Long id) {
-
-        userService.deleteUser(id);
-
-        return ResponseEntity.ok(
-                "User Deleted Successfully"
-        );
-    }
-
     @PutMapping("/change-password")
     public ResponseEntity<?> changePassword(
             @RequestBody ChangePasswordRequest request) {
@@ -186,13 +145,6 @@ public class UserController {
                     .body(e.getMessage());
         }
     }
-    @PostMapping("/logout")
-    public ResponseEntity<?> logout() {
-
-        return ResponseEntity.ok(
-                "Logged Out Successfully"
-        );
-    }
     @PostMapping("/refresh-token")
     public ResponseEntity<?> refreshToken(
             @RequestBody RefreshTokenRequest request) {
@@ -211,40 +163,9 @@ public class UserController {
                     .body(e.getMessage());
         }
     }
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout() {
 
-    @PostMapping("/send-verification-otp")
-    public ResponseEntity<?> sendVerificationOtp(
-            @RequestParam String email) {
-
-        try {
-
-            return ResponseEntity.ok(
-                    userService.sendVerificationOtp(email)
-            );
-
-        } catch (Exception e) {
-
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-        }
-    }
-    @PostMapping("/verify-registration-otp")
-    public ResponseEntity<?> verifyRegistrationOtp(
-            @RequestBody Map<String, String> data) {
-
-        try {
-
-            return ResponseEntity.ok(
-                    userService.verifyRegistrationOtp(
-                            data.get("email"),
-                            data.get("otp")
-                    )
-            );
-
-        } catch (Exception e) {
-
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-        }
+        return ResponseEntity.ok("Logged Out Successfully");
     }
 }

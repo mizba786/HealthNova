@@ -1,106 +1,135 @@
 package com.healthnova.hospitalmanagement.controller;
-import com.healthnova.hospitalmanagement.service.PrescriptionPdfService;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+
 import com.healthnova.hospitalmanagement.entity.Prescription;
+import com.healthnova.hospitalmanagement.entity.PrescriptionItem;
 import com.healthnova.hospitalmanagement.service.PrescriptionService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import com.healthnova.hospitalmanagement.dto.PrescriptionDashboardResponse;
+import com.healthnova.hospitalmanagement.dto.CreatePrescriptionRequest;
+import com.healthnova.hospitalmanagement.dto.AddMedicineRequest;
 @RestController
 @RequestMapping("/api/prescriptions")
+@CrossOrigin("*")
 public class PrescriptionController {
 
     @Autowired
     private PrescriptionService prescriptionService;
-    @Autowired
-    private PrescriptionPdfService prescriptionPdfService;
 
+    // Doctor Creates Prescription
     @PostMapping
-    public Prescription createPrescription(
-            @RequestBody Prescription prescription) {
+    public ResponseEntity<?> createPrescription(
+            @RequestBody CreatePrescriptionRequest request) {
 
-        return prescriptionService.savePrescription(
-                prescription);
+        try {
+
+            return ResponseEntity.ok(
+                    prescriptionService.createPrescription(
+                            request
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
 
+    // Add Medicine To Prescription
+    @PostMapping("/add-medicine")
+    public ResponseEntity<?> addMedicine(
+            @RequestBody AddMedicineRequest request) {
+
+        return ResponseEntity.ok(
+                prescriptionService.addMedicine(
+                        request
+                )
+        );
+    }
+
+    // View All Prescriptions
     @GetMapping
-    public List<Prescription> getAllPrescriptions() {
+    public ResponseEntity<?> getAllPrescriptions() {
 
-        return prescriptionService.getAllPrescriptions();
+        return ResponseEntity.ok(
+                prescriptionService.getAllPrescriptions()
+        );
     }
 
-    @GetMapping("/{id}")
-    public Prescription getPrescriptionById(
-            @PathVariable Long id) {
+    // View Single Prescription
+    @GetMapping("/{prescriptionId}")
+    public ResponseEntity<?> getPrescription(
+            @PathVariable String prescriptionId) {
 
-        return prescriptionService.getPrescriptionById(id);
+        return ResponseEntity.ok(
+                prescriptionService.getPrescription(
+                        prescriptionId
+                )
+        );
     }
 
-    @PutMapping("/{id}")
-    public Prescription updatePrescription(
-            @PathVariable Long id,
-            @RequestBody Prescription prescription) {
+    // View Medicines Of Prescription
+    @GetMapping("/{prescriptionId}/items")
+    public ResponseEntity<?> getPrescriptionItems(
+            @PathVariable String prescriptionId) {
 
-        return prescriptionService.updatePrescription(
-                id, prescription);
+        return ResponseEntity.ok(
+                prescriptionService.getPrescriptionItems(
+                        prescriptionId
+                )
+        );
     }
 
-    @DeleteMapping("/{id}")
-    public String deletePrescription(
-            @PathVariable Long id) {
+    // Pending Prescriptions
+    @GetMapping("/pending")
+    public ResponseEntity<?> getPendingPrescriptions() {
 
-        prescriptionService.deletePrescription(id);
-
-        return "Prescription deleted successfully";
+        return ResponseEntity.ok(
+                prescriptionService.getPendingPrescriptions()
+        );
     }
 
-    @GetMapping("/search/patient")
-    public List<Prescription> searchByPatientName(
-            @RequestParam String patientName) {
+    // Dispense Prescription
+    @PutMapping("/dispense/{prescriptionId}")
+    public ResponseEntity<?> dispensePrescription(
+            @PathVariable String prescriptionId) {
 
-        return prescriptionService.searchByPatientName(
-                patientName);
+        return ResponseEntity.ok(
+                prescriptionService.dispensePrescription(
+                        prescriptionId
+                )
+        );
     }
+    // Dispensed Prescriptions
+    @GetMapping("/dispensed")
+    public ResponseEntity<?> getDispensedPrescriptions() {
 
-    @GetMapping("/search/doctor")
-    public List<Prescription> searchByDoctorName(
-            @RequestParam String doctorName) {
-
-        return prescriptionService.searchByDoctorName(
-                doctorName);
+        return ResponseEntity.ok(
+                prescriptionService.getDispensedPrescriptions()
+        );
     }
+    // My Dispensed Prescriptions
+    @GetMapping("/my-dispensed")
+    public ResponseEntity<?> getMyDispensedPrescriptions() {
 
-    @GetMapping("/search/prescription")
-    public List<Prescription> searchByPrescriptionId(
-            @RequestParam String prescriptionId) {
-
-        return prescriptionService.searchByPrescriptionId(
-                prescriptionId);
+        return ResponseEntity.ok(
+                prescriptionService.getMyDispensedPrescriptions()
+        );
     }
+    // Pharmacy Dashboard
     @GetMapping("/dashboard")
-    public PrescriptionDashboardResponse getDashboard() {
+    public ResponseEntity<?> dashboard() {
 
-        return prescriptionService.getDashboardData();
+        return ResponseEntity.ok(
+                prescriptionService.getDashboard()
+        );
     }
-    @GetMapping("/pdf/{id}")
-    public ResponseEntity<byte[]> generatePdf(
-            @PathVariable Long id)
-            throws Exception {
+    @GetMapping("/my-statistics")
+    public ResponseEntity<?> myStatistics() {
 
-        byte[] pdf =
-                prescriptionPdfService
-                        .generatePrescriptionPdf(id);
-
-        return ResponseEntity.ok()
-                .header(
-                        HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=prescription.pdf")
-                .contentType(
-                        MediaType.APPLICATION_PDF)
-                .body(pdf);
+        return ResponseEntity.ok(
+                prescriptionService.getMyStatistics()
+        );
     }
 }

@@ -1,10 +1,10 @@
 package com.healthnova.hospitalmanagement.controller;
 
-import com.healthnova.hospitalmanagement.entity.Doctor;
 import com.healthnova.hospitalmanagement.service.DoctorService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import com.healthnova.hospitalmanagement.entity.Appointment;
 import java.util.List;
 
 @RestController
@@ -15,56 +15,44 @@ public class DoctorController {
     @Autowired
     private DoctorService doctorService;
 
-    @PostMapping
-    public Doctor addDoctor(
-            @RequestBody Doctor doctor) {
+    @GetMapping("/dashboard/{doctorName}")
+    public ResponseEntity<?> getDashboard(
+            @PathVariable String doctorName) {
 
-        return doctorService.addDoctor(
-                doctor
+        return ResponseEntity.ok(
+                doctorService.getDashboard(
+                        doctorName
+                )
         );
     }
+    @GetMapping("/appointments/{doctorName}")
+    public ResponseEntity<?> getMyAppointments(
+            @PathVariable String doctorName) {
 
-    @GetMapping
-    public List<Doctor> getAllDoctors() {
-
-        return doctorService.getAllDoctors();
-    }
-
-    @GetMapping("/{id}")
-    public Doctor getDoctorById(
-            @PathVariable Long id) {
-
-        return doctorService.getDoctorById(
-                id
+        return ResponseEntity.ok(
+                doctorService.getMyAppointments(
+                        doctorName
+                )
         );
     }
+    @GetMapping("/patients/{doctorName}")
+    public ResponseEntity<?> getMyPatients(
+            @PathVariable String doctorName) {
 
-    @PutMapping("/{id}")
-    public Doctor updateDoctor(
-            @PathVariable Long id,
-            @RequestBody Doctor doctor) {
-
-        return doctorService.updateDoctor(
-                id,
-                doctor
+        return ResponseEntity.ok(
+                doctorService.getMyPatients(
+                        doctorName
+                )
         );
     }
+    @GetMapping("/patient-profile/{patientId}")
+    public ResponseEntity<?> getPatientProfile(
+            @PathVariable String patientId) {
 
-    @DeleteMapping("/{id}")
-    public String deleteDoctor(
-            @PathVariable Long id) {
-
-        return doctorService.deleteDoctor(
-                id
-        );
-    }
-
-    @GetMapping("/search")
-    public List<Doctor> searchDoctor(
-            @RequestParam String name) {
-
-        return doctorService.searchDoctor(
-                name
+        return ResponseEntity.ok(
+                doctorService.getPatientProfile(
+                        patientId
+                )
         );
     }
 }

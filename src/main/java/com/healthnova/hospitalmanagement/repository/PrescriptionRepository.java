@@ -3,24 +3,30 @@ package com.healthnova.hospitalmanagement.repository;
 import com.healthnova.hospitalmanagement.entity.Prescription;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.time.LocalDate;
 import java.util.List;
 
 public interface PrescriptionRepository
         extends JpaRepository<Prescription, Long> {
 
-    List<Prescription>
-    findByPatientNameContainingIgnoreCase(
-            String patientName);
+    Prescription findByPrescriptionId(
+            String prescriptionId
+    );
 
-    List<Prescription>
-    findByDoctorNameContainingIgnoreCase(
-            String doctorName);
+    List<Prescription> findByPatientId(
+            String patientId
+    );
 
-    List<Prescription>
-    findByPrescriptionIdContainingIgnoreCase(
-            String prescriptionId);
+    List<Prescription> findByDoctorName(
+            String doctorName
+    );
 
-    long countByPrescriptionDate(
-            LocalDate prescriptionDate);
+    List<Prescription> findByStatus(
+            String status
+    );
+    List<Prescription> findByDispensedBy(
+            String dispensedBy
+    );
+    Prescription findByAppointmentId(String appointmentId);
+
+
 }

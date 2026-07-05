@@ -1,24 +1,24 @@
 package com.healthnova.hospitalmanagement.entity;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
-@Table(name = "appointments")
 public class Appointment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    private String doctorId;
     private String appointmentId;
 
     private String patientId;
+
     private String patientName;
 
-    private String doctorId;
     private String doctorName;
 
     private LocalDate appointmentDate;
@@ -34,21 +34,8 @@ public class Appointment {
     public Appointment() {
     }
 
-    @PrePersist
-    public void prePersist() {
-        this.createdAt = LocalDateTime.now();
-
-        if (this.status == null || this.status.isEmpty()) {
-            this.status = "PENDING";
-        }
-    }
-
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getAppointmentId() {
@@ -73,14 +60,6 @@ public class Appointment {
 
     public void setPatientName(String patientName) {
         this.patientName = patientName;
-    }
-
-    public String getDoctorId() {
-        return doctorId;
-    }
-
-    public void setDoctorId(String doctorId) {
-        this.doctorId = doctorId;
     }
 
     public String getDoctorName() {
@@ -129,5 +108,13 @@ public class Appointment {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getDoctorId() {
+        return doctorId;
+    }
+
+    public void setDoctorId(String doctorId) {
+        this.doctorId = doctorId;
     }
 }

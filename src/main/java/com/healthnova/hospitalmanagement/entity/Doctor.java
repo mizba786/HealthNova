@@ -10,13 +10,13 @@ public class Doctor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    private String workingHours;
     private String doctorId;
 
     private String name;
 
     private String specialization;
-
+    private boolean active;
     private String qualification;
 
     private Integer experience;
@@ -41,8 +41,8 @@ public class Doctor {
     @PrePersist
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
+        this.active = true;
     }
-
     public Doctor() {
     }
 
@@ -156,5 +156,18 @@ public class Doctor {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+    public boolean isActive() {
+        return active;
+    }
+    public String getWorkingHours() {
+        return workingHours;
+    }
+
+    public void setWorkingHours(String workingHours) {
+        this.workingHours = workingHours;
+    }
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

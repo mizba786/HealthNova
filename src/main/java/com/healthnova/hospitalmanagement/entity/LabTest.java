@@ -10,8 +10,7 @@ public class LabTest {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    private String testId;
+    private String labTestId;
 
     private String patientId;
     private String patientName;
@@ -37,12 +36,11 @@ public class LabTest {
         this.id = id;
     }
 
-    public String getTestId() {
-        return testId;
+    public String getLabTestId() {
+        return labTestId;
     }
-
-    public void setTestId(String testId) {
-        this.testId = testId;
+    public void setLabTestId(String labTestId) {
+        this.labTestId = labTestId;
     }
 
     public String getPatientId() {

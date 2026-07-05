@@ -1,117 +1,121 @@
 package com.healthnova.hospitalmanagement.service;
-
-import com.healthnova.hospitalmanagement.entity.Doctor;
-import com.healthnova.hospitalmanagement.repository.DoctorRepository;
+import com.healthnova.hospitalmanagement.entity.Appointment;
+import java.util.List;
+import com.healthnova.hospitalmanagement.dto.DoctorDashboardResponse;
+import com.healthnova.hospitalmanagement.repository.AppointmentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.healthnova.hospitalmanagement.entity.Patient;
+import com.healthnova.hospitalmanagement.repository.PatientRepository;
 
-import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+
+import java.time.LocalDate;
 
 @Service
 public class DoctorService {
 
     @Autowired
-    private DoctorRepository doctorRepository;
+    private AppointmentRepository appointmentRepository;
+    @Autowired
+    private PatientRepository patientRepository;
+    @Autowired
+    private PatientService patientService;
+    public DoctorDashboardResponse getDashboard(
+            String doctorName) {
 
-    public Doctor addDoctor(Doctor doctor) {
+        long todayAppointments =
+                appointmentRepository
+                        .countByDoctorNameAndAppointmentDate(
+                                doctorName,
+                                LocalDate.now()
+                        );
 
-        doctor.setCreatedAt(
-                LocalDateTime.now()
+        long upcomingAppointments =
+                appointmentRepository
+                        .countByDoctorNameAndAppointmentDateAfter(
+                                doctorName,
+                                LocalDate.now()
+                        );
+
+        long completedAppointments =
+                appointmentRepository
+                        .countByDoctorNameAndStatus(
+                                doctorName,
+                                "COMPLETED"
+                        );
+
+        long cancelledAppointments =
+                appointmentRepository
+                        .countByDoctorNameAndStatus(
+                                doctorName,
+                                "CANCELLED"
+                        );
+
+        long totalPatientsTreated =
+                completedAppointments;
+
+        return new DoctorDashboardResponse(
+                todayAppointments,
+                upcomingAppointments,
+                completedAppointments,
+                cancelledAppointments,
+                totalPatientsTreated
         );
-
-        return doctorRepository.save(doctor);
     }
+    public List<Appointment> getMyAppointments(
+            String doctorName) {
 
-    public List<Doctor> getAllDoctors() {
-
-        return doctorRepository.findAll();
+        return appointmentRepository
+                .findByDoctorName(
+                        doctorName
+                );
     }
+    public List<Patient> getMyPatients(
+            String doctorName) {
 
-    public Doctor getDoctorById(Long id) {
+        List<Appointment> appointments =
+                appointmentRepository
+                        .findDistinctByDoctorName(
+                                doctorName
+                        );
 
-        return doctorRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException(
-                                "Doctor Not Found"
-                        ));
+        List<Patient> patients =
+                new ArrayList<>();
+
+        List<String> patientIds =
+                new ArrayList<>();
+
+        for (Appointment appointment : appointments) {
+
+            if (!patientIds.contains(
+                    appointment.getPatientId())) {
+
+                Patient patient =
+                        patientRepository.findByPatientId(
+                                appointment.getPatientId()
+                        );
+
+                if (patient != null) {
+
+                    patients.add(patient);
+
+                    patientIds.add(
+                            appointment.getPatientId()
+                    );
+                }
+            }
+        }
+
+        return patients;
     }
+    public Object getPatientProfile(
+            String patientId) {
 
-    public Doctor updateDoctor(
-            Long id,
-            Doctor updatedDoctor) {
-
-        Doctor doctor =
-                doctorRepository.findById(id)
-                        .orElseThrow(() ->
-                                new RuntimeException(
-                                        "Doctor Not Found"
-                                ));
-
-        doctor.setDoctorId(
-                updatedDoctor.getDoctorId()
-        );
-
-        doctor.setName(
-                updatedDoctor.getName()
-        );
-
-        doctor.setSpecialization(
-                updatedDoctor.getSpecialization()
-        );
-
-        doctor.setQualification(
-                updatedDoctor.getQualification()
-        );
-
-        doctor.setExperience(
-                updatedDoctor.getExperience()
-        );
-
-        doctor.setGender(
-                updatedDoctor.getGender()
-        );
-
-        doctor.setPhoneNumber(
-                updatedDoctor.getPhoneNumber()
-        );
-
-        doctor.setEmail(
-                updatedDoctor.getEmail()
-        );
-
-        doctor.setDepartment(
-                updatedDoctor.getDepartment()
-        );
-
-        doctor.setConsultationFee(
-                updatedDoctor.getConsultationFee()
-        );
-
-        doctor.setAvailability(
-                updatedDoctor.getAvailability()
-        );
-
-        doctor.setAddress(
-                updatedDoctor.getAddress()
-        );
-
-        return doctorRepository.save(doctor);
-    }
-
-    public String deleteDoctor(Long id) {
-
-        doctorRepository.deleteById(id);
-
-        return "Doctor Deleted Successfully";
-    }
-
-    public List<Doctor> searchDoctor(
-            String name) {
-
-        return doctorRepository
-                .findByNameContainingIgnoreCase(
-                        name
+        return patientService
+                .getPatientProfile(
+                        patientId
                 );
     }
 }

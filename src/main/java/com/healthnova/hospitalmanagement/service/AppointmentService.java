@@ -1,130 +1,395 @@
 package com.healthnova.hospitalmanagement.service;
-
+import java.time.DayOfWeek;
+import com.healthnova.hospitalmanagement.entity.DoctorSchedule;
+import com.healthnova.hospitalmanagement.repository.DoctorScheduleRepository;
+import com.healthnova.hospitalmanagement.dto.CreateAppointmentRequest;
 import com.healthnova.hospitalmanagement.entity.Appointment;
+import com.healthnova.hospitalmanagement.entity.Department;
+import com.healthnova.hospitalmanagement.entity.Doctor;
+import com.healthnova.hospitalmanagement.entity.Patient;
 import com.healthnova.hospitalmanagement.repository.AppointmentRepository;
+import com.healthnova.hospitalmanagement.repository.DepartmentRepository;
+import com.healthnova.hospitalmanagement.repository.DoctorRepository;
+import com.healthnova.hospitalmanagement.repository.PatientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.healthnova.hospitalmanagement.dto.AppointmentDashboardResponse;
+
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class AppointmentService {
-
+    @Autowired
+    private DoctorScheduleRepository doctorScheduleRepository;
     @Autowired
     private AppointmentRepository appointmentRepository;
 
-    public Appointment saveAppointment(Appointment appointment) {
+    @Autowired
+    private DoctorRepository doctorRepository;
 
-        if (appointmentRepository
-                .existsByDoctorIdAndAppointmentDateAndAppointmentTime(
-                        appointment.getDoctorId(),
-                        appointment.getAppointmentDate(),
-                        appointment.getAppointmentTime())) {
+    @Autowired
+    private DepartmentRepository departmentRepository;
 
-            throw new RuntimeException("Slot already booked");
-        }
+    @Autowired
+    private PatientRepository patientRepository;
 
-        return appointmentRepository.save(appointment);
-    }
+    // ============================
+    // GET ALL APPOINTMENTS
+    // ============================
     public List<Appointment> getAllAppointments() {
+
         return appointmentRepository.findAll();
     }
 
-    public Appointment getAppointmentById(Long id) {
-        return appointmentRepository.findById(id).orElse(null);
-    }
+    // ============================
+    // SEARCH APPOINTMENT
+    // ============================
+    public Appointment getAppointmentById(
+            String appointmentId) {
 
-    public Appointment updateAppointment(Long id, Appointment appointment) {
+        Appointment appointment =
+                appointmentRepository.findByAppointmentId(
+                        appointmentId
+                );
 
-        Appointment existingAppointment =
-                appointmentRepository.findById(id).orElse(null);
+        if (appointment == null) {
 
-        if (existingAppointment == null) {
-            return null;
+            throw new RuntimeException(
+                    "Appointment Not Found"
+            );
         }
 
-        existingAppointment.setAppointmentId(
-                appointment.getAppointmentId());
-
-        existingAppointment.setPatientId(
-                appointment.getPatientId());
-
-        existingAppointment.setPatientName(
-                appointment.getPatientName());
-
-        existingAppointment.setDoctorId(
-                appointment.getDoctorId());
-
-        existingAppointment.setDoctorName(
-                appointment.getDoctorName());
-
-        existingAppointment.setAppointmentDate(
-                appointment.getAppointmentDate());
-
-        existingAppointment.setAppointmentTime(
-                appointment.getAppointmentTime());
-
-        existingAppointment.setReason(
-                appointment.getReason());
-
-        existingAppointment.setStatus(
-                appointment.getStatus());
-
-        return appointmentRepository.save(existingAppointment);
+        return appointment;
     }
 
-    public void deleteAppointment(Long id) {
-        appointmentRepository.deleteById(id);
+    // ============================
+    // CANCEL APPOINTMENT
+    // ============================
+    public Appointment cancelAppointment(
+            String appointmentId) {
+
+        Appointment appointment =
+                appointmentRepository.findByAppointmentId(
+                        appointmentId
+                );
+
+        if (appointment == null) {
+            throw new RuntimeException(
+                    "Appointment Not Found"
+            );
+        }
+
+        appointment.setStatus("CANCELLED");
+
+        return appointmentRepository.save(
+                appointment
+        );
     }
 
-    public List<Appointment> searchByPatientName(String patientName) {
-        return appointmentRepository
-                .findByPatientNameContainingIgnoreCase(patientName);
+    // ============================
+    // COMPLETE APPOINTMENT
+    // ============================
+    public Appointment completeAppointment(
+            String appointmentId) {
+
+        Appointment appointment =
+                appointmentRepository.findByAppointmentId(
+                        appointmentId
+                );
+
+        if (appointment == null) {
+            throw new RuntimeException(
+                    "Appointment Not Found"
+            );
+        }
+
+        appointment.setStatus("COMPLETED");
+
+        return appointmentRepository.save(
+                appointment
+        );
     }
 
-    public List<Appointment> searchByDoctorName(String doctorName) {
-        return appointmentRepository
-                .findByDoctorNameContainingIgnoreCase(doctorName);
+    // ============================
+    // GET PATIENT APPOINTMENTS
+    // ============================
+    public List<Appointment> getAppointmentsByPatientId(
+            String patientId) {
+
+        return appointmentRepository.findByPatientId(
+                patientId
+        );
     }
 
-    public List<Appointment> searchByAppointmentId(String appointmentId) {
-        return appointmentRepository
-                .findByAppointmentIdContainingIgnoreCase(appointmentId);
+    // ============================
+    // GET ACTIVE DEPARTMENTS
+    // ============================
+    public List<Department> getActiveDepartments() {
+
+        return departmentRepository.findByStatus(
+                "ACTIVE"
+        );
     }
-    public AppointmentDashboardResponse getDashboardData() {
 
-        AppointmentDashboardResponse response =
-                new AppointmentDashboardResponse();
+    // ============================
+    // GET AVAILABLE DOCTORS
+    // ============================
+    public List<Doctor> getDoctorsByDepartment(
+            String department) {
 
-        response.setTotalAppointments(
-                appointmentRepository.count());
-
-        response.setPendingAppointments(
-                appointmentRepository.countByStatus("PENDING"));
-
-        response.setConfirmedAppointments(
-                appointmentRepository.countByStatus("CONFIRMED"));
-
-        response.setInProgressAppointments(
-                appointmentRepository.countByStatus("IN_PROGRESS"));
-
-        response.setCompletedAppointments(
-                appointmentRepository.countByStatus("COMPLETED"));
-
-        response.setCancelledAppointments(
-                appointmentRepository.countByStatus("CANCELLED"));
-
-        response.setTodayAppointments(
-                appointmentRepository.countByAppointmentDate(
-                        LocalDate.now()));
-
-        return response;
+        return doctorRepository
+                .findByDepartmentAndActiveTrueAndAvailability(
+                        department,
+                        "AVAILABLE"
+                );
     }
-    public List<Appointment> searchByStatus(String status) {
-        return appointmentRepository.findByStatus(status);
+
+    // ============================
+    // GET AVAILABLE TIME SLOTS
+    // ============================
+    public List<LocalTime> getAvailableTimeSlots(
+            String doctorId,
+            LocalDate appointmentDate) {
+
+        List<Appointment> appointments =
+                appointmentRepository
+                        .findByDoctorIdAndAppointmentDate(
+                                doctorId,
+                                appointmentDate
+                        );
+
+        List<LocalTime> bookedSlots =
+                new ArrayList<>();
+
+        for (Appointment appointment : appointments) {
+
+            if (!"CANCELLED".equals(
+                    appointment.getStatus())) {
+
+                bookedSlots.add(
+                        appointment.getAppointmentTime()
+                );
+            }
+        }
+
+        List<LocalTime> availableSlots =
+                new ArrayList<>();
+
+        DoctorSchedule schedule =
+                doctorScheduleRepository.findByDoctorId(
+                        doctorId
+                );
+        DayOfWeek appointmentDay =
+                appointmentDate.getDayOfWeek();
+
+        String workingDays =
+                schedule.getWorkingDays().toUpperCase();
+
+        if (!workingDays.contains(appointmentDay.name())) {
+
+            return new ArrayList<>();
+        }
+        if (schedule == null) {
+
+            throw new RuntimeException(
+                    "Doctor Schedule Not Found"
+            );
+        }
+
+        LocalTime start =
+                schedule.getStartTime();
+
+        LocalTime end =
+                schedule.getEndTime();
+
+
+
+
+        while (!start.isAfter(
+                end.minusMinutes(
+                        schedule.getConsultationDuration()
+                ))) {
+
+            if (!bookedSlots.contains(start)) {
+
+                availableSlots.add(start);
+            }
+
+            start = start.plusMinutes(
+                    schedule.getConsultationDuration()
+            );
+        }
+
+        return availableSlots;
     }
-    public List<Appointment> searchByDate(LocalDate appointmentDate) {
-        return appointmentRepository.findByAppointmentDate(appointmentDate);
+
+    // ============================
+    // BOOK APPOINTMENT
+    // ============================
+    public Appointment bookAppointmentFromReceptionist(
+            CreateAppointmentRequest request) {
+
+        Patient patient =
+                patientRepository.findByPatientId(
+                        request.getPatientId()
+                );
+
+        if (patient == null) {
+            throw new RuntimeException(
+                    "Patient Not Found"
+            );
+        }
+
+        Doctor doctor =
+                doctorRepository.findByDoctorId(
+                        request.getDoctorId()
+                );
+
+        if (doctor == null) {
+            throw new RuntimeException(
+                    "Doctor Not Found"
+            );
+        }
+
+        if (!doctor.isActive()) {
+            throw new RuntimeException(
+                    "Doctor is Inactive"
+            );
+        }
+
+        if (!"AVAILABLE".equals(
+                doctor.getAvailability())) {
+
+            throw new RuntimeException(
+                    "Doctor is Not Available"
+            );
+        }
+
+        // Validate Date
+        if (request.getAppointmentDate()
+                .isBefore(LocalDate.now())) {
+
+            throw new RuntimeException(
+                    "Cannot book appointment for a past date."
+            );
+        }
+
+        // Validate Time
+        DoctorSchedule schedule =
+                doctorScheduleRepository.findByDoctorId(
+                        doctor.getDoctorId()
+                );
+
+        if (schedule == null) {
+
+            throw new RuntimeException(
+                    "Doctor Schedule Not Found"
+            );
+        }
+
+        DayOfWeek appointmentDay =
+                request.getAppointmentDate().getDayOfWeek();
+
+        String workingDays =
+                schedule.getWorkingDays().toUpperCase();
+
+        if (!workingDays.contains(appointmentDay.name())) {
+
+            throw new RuntimeException(
+                    "Doctor Does Not Work On " + appointmentDay
+            );
+        }
+
+        if (request.getAppointmentTime().isBefore(
+                schedule.getStartTime())
+                ||
+                request.getAppointmentTime().isAfter(
+                        schedule.getEndTime().minusMinutes(
+                                schedule.getConsultationDuration()
+                        ))) {
+
+            throw new RuntimeException(
+                    "Appointment Time Is Outside Doctor Working Hours"
+            );
+        }
+
+        List<Appointment> appointments =
+                appointmentRepository
+                        .findByDoctorIdAndAppointmentDate(
+                                doctor.getDoctorId(),
+                                request.getAppointmentDate()
+                        );
+
+        for (Appointment appointment : appointments) {
+
+            if (!"CANCELLED".equals(
+                    appointment.getStatus())
+                    &&
+                    appointment.getAppointmentTime()
+                            .equals(
+                                    request.getAppointmentTime()
+                            )) {
+
+                throw new RuntimeException(
+                        "Time Slot Already Booked"
+                );
+            }
+        }
+
+        Appointment appointment =
+                new Appointment();
+
+        long count =
+                appointmentRepository.count();
+
+        appointment.setAppointmentId(
+                "APT" + String.format(
+                        "%04d",
+                        count + 1
+                )
+        );
+
+        appointment.setPatientId(
+                patient.getPatientId()
+        );
+
+        appointment.setPatientName(
+                patient.getName()
+        );
+
+        appointment.setDoctorId(
+                doctor.getDoctorId()
+        );
+
+        appointment.setDoctorName(
+                doctor.getName()
+        );
+
+        appointment.setAppointmentDate(
+                request.getAppointmentDate()
+        );
+
+        appointment.setAppointmentTime(
+                request.getAppointmentTime()
+        );
+
+        appointment.setReason(
+                request.getReason()
+        );
+
+        appointment.setStatus(
+                "BOOKED"
+        );
+
+        appointment.setCreatedAt(
+                LocalDateTime.now()
+        );
+
+        return appointmentRepository.save(
+                appointment
+        );
     }
 }

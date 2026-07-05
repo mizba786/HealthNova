@@ -6,9 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.healthnova.hospitalmanagement.dto.LabDashboardResponse;
 import java.util.List;
-import com.healthnova.hospitalmanagement.service.LabPdfService;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 @RestController
 @RequestMapping("/api/lab-tests")
@@ -16,8 +13,7 @@ public class LabTestController {
 
     @Autowired
     private LabTestService labTestService;
-    @Autowired
-    private LabPdfService labPdfService;
+
 
     @PostMapping
     public LabTest createLabTest(
@@ -80,21 +76,12 @@ public class LabTestController {
 
         return labTestService.getDashboardData();
     }
-    @GetMapping("/pdf/{id}")
-    public ResponseEntity<byte[]> generatePdf(
-            @PathVariable Long id)
-            throws Exception {
 
-        byte[] pdf =
-                labPdfService
-                        .generateLabReportPdf(id);
+    @GetMapping("/patient/{patientId}")
+    public List<LabTest> getLabTestsByPatientId(
+            @PathVariable String patientId) {
 
-        return ResponseEntity.ok()
-                .header(
-                        HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=LabReport.pdf")
-                .contentType(
-                        MediaType.APPLICATION_PDF)
-                .body(pdf);
+        return labTestService
+                .getLabTestsByPatientId(patientId);
     }
 }

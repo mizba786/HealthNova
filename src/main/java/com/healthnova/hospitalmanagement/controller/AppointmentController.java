@@ -1,89 +1,138 @@
 package com.healthnova.hospitalmanagement.controller;
-import java.util.List;
+import java.time.LocalDate;
 import com.healthnova.hospitalmanagement.entity.Appointment;
 import com.healthnova.hospitalmanagement.service.AppointmentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.healthnova.hospitalmanagement.dto.AppointmentDashboardResponse;
-import java.time.LocalDate;
+import com.healthnova.hospitalmanagement.dto.CreateAppointmentRequest;
 @RestController
 @RequestMapping("/api/appointments")
+@CrossOrigin("*")
 public class AppointmentController {
 
     @Autowired
     private AppointmentService appointmentService;
 
-    @PostMapping
-    public Appointment createAppointment(
-            @RequestBody Appointment appointment) {
+    // BOOK APPOINTMENT
 
-        return appointmentService.saveAppointment(appointment);
-    }
-
+    // GET ALL APPOINTMENTS
     @GetMapping
-    public List<Appointment> getAllAppointments() {
-        return appointmentService.getAllAppointments();
+    public ResponseEntity<?> getAllAppointments() {
+
+        return ResponseEntity.ok(
+                appointmentService.getAllAppointments()
+        );
     }
 
-    @GetMapping("/{id}")
-    public Appointment getAppointmentById(
-            @PathVariable Long id) {
+    // SEARCH APPOINTMENT
+    @GetMapping("/{appointmentId}")
+    public ResponseEntity<?> getAppointment(
+            @PathVariable String appointmentId) {
 
-        return appointmentService.getAppointmentById(id);
+        try {
+
+            return ResponseEntity.ok(
+                    appointmentService.getAppointmentById(
+                            appointmentId
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
+    @PutMapping("/cancel/{appointmentId}")
+    public ResponseEntity<?> cancelAppointment(
+            @PathVariable String appointmentId) {
 
-    @PutMapping("/{id}")
-    public Appointment updateAppointment(
-            @PathVariable Long id,
-            @RequestBody Appointment appointment) {
+        try {
 
-        return appointmentService.updateAppointment(id, appointment);
+            return ResponseEntity.ok(
+                    appointmentService.cancelAppointment(
+                            appointmentId
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
+    @PutMapping("/complete/{appointmentId}")
+    public ResponseEntity<?> completeAppointment(
+            @PathVariable String appointmentId) {
 
-    @DeleteMapping("/{id}")
-    public String deleteAppointment(
-            @PathVariable Long id) {
+        try {
 
-        appointmentService.deleteAppointment(id);
+            return ResponseEntity.ok(
+                    appointmentService.completeAppointment(
+                            appointmentId
+                    )
+            );
 
-        return "Appointment deleted successfully";
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
+    @GetMapping("/patient/{patientId}")
+    public ResponseEntity<?> getPatientAppointments(
+            @PathVariable String patientId) {
 
-    @GetMapping("/search/patient")
-    public List<Appointment> searchByPatientName(
-            @RequestParam String patientName) {
-
-        return appointmentService.searchByPatientName(patientName);
+        return ResponseEntity.ok(
+                appointmentService
+                        .getAppointmentsByPatientId(
+                                patientId
+                        )
+        );
     }
+    @GetMapping("/departments")
+    public ResponseEntity<?> getActiveDepartments() {
 
-    @GetMapping("/search/doctor")
-    public List<Appointment> searchByDoctorName(
-            @RequestParam String doctorName) {
-
-        return appointmentService.searchByDoctorName(doctorName);
+        return ResponseEntity.ok(
+                appointmentService.getActiveDepartments()
+        );
     }
+    @GetMapping("/doctors/{department}")
+    public ResponseEntity<?> getDoctorsByDepartment(
+            @PathVariable String department) {
 
-    @GetMapping("/search/appointment")
-    public List<Appointment> searchByAppointmentId(
-            @RequestParam String appointmentId) {
-
-        return appointmentService.searchByAppointmentId(appointmentId);
+        return ResponseEntity.ok(
+                appointmentService.getDoctorsByDepartment(
+                        department
+                )
+        );
     }
-    @GetMapping("/dashboard")
-    public AppointmentDashboardResponse getDashboard() {
+    @GetMapping("/slots/{doctorId}")
+    public ResponseEntity<?> getAvailableSlots(
+            @PathVariable String doctorId,
+            @RequestParam LocalDate appointmentDate) {
 
-        return appointmentService.getDashboardData();
+        return ResponseEntity.ok(
+                appointmentService.getAvailableTimeSlots(
+                        doctorId,
+                        appointmentDate
+                )
+        );
     }
-    @GetMapping("/status")
-    public List<Appointment> searchByStatus(
-            @RequestParam String status) {
+    @PostMapping("/book")
+    public ResponseEntity<?> bookAppointmentFromReceptionist(
+            @RequestBody CreateAppointmentRequest request) {
 
-        return appointmentService.searchByStatus(status);
-    }
-    @GetMapping("/date")
-    public List<Appointment> searchByDate(
-            @RequestParam LocalDate date) {
+        try {
 
-        return appointmentService.searchByDate(date);
+            return ResponseEntity.ok(
+                    appointmentService.bookAppointmentFromReceptionist(request)
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }

@@ -1,11 +1,10 @@
 package com.healthnova.hospitalmanagement.service;
-import com.healthnova.hospitalmanagement.dto.PharmacyDashboardResponse;
+
 import com.healthnova.hospitalmanagement.entity.Medicine;
 import com.healthnova.hospitalmanagement.repository.MedicineRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -14,81 +13,127 @@ public class MedicineService {
     @Autowired
     private MedicineRepository medicineRepository;
 
-    public Medicine saveMedicine(Medicine medicine) {
+    private static final int LOW_STOCK_LIMIT = 20;
+
+    // Add Medicine
+    public Medicine addMedicine(Medicine medicine) {
+
+        if (medicineRepository.findByMedicineNameContainingIgnoreCase(
+                medicine.getMedicineName()).size() > 0) {
+
+            throw new RuntimeException(
+                    "Medicine Already Exists"
+            );
+        }
+
+        long count = medicineRepository.count();
+
+        String medicineId =
+                "MED" + String.format("%04d", count + 1);
+
+        medicine.setMedicineId(medicineId);
+
+        if (medicine.getStockQuantity() <= 0) {
+
+            medicine.setStatus("OUT_OF_STOCK");
+
+        } else {
+
+            medicine.setStatus("AVAILABLE");
+        }
+
         return medicineRepository.save(medicine);
     }
 
+    // View All Medicines
     public List<Medicine> getAllMedicines() {
+
         return medicineRepository.findAll();
     }
 
-    public Medicine getMedicineById(Long id) {
-        return medicineRepository.findById(id).orElse(null);
-    }
+    // View Single Medicine
+    public Medicine getMedicine(String medicineId) {
 
-    public Medicine updateMedicine(Long id, Medicine medicine) {
+        Medicine medicine =
+                medicineRepository.findByMedicineId(
+                        medicineId
+                );
 
-        Medicine existingMedicine =
-                medicineRepository.findById(id).orElse(null);
-
-        if (existingMedicine == null) {
-            return null;
+        if (medicine == null) {
+            throw new RuntimeException(
+                    "Medicine Not Found"
+            );
         }
 
-        existingMedicine.setMedicineId(medicine.getMedicineId());
-        existingMedicine.setMedicineName(medicine.getMedicineName());
-        existingMedicine.setCategory(medicine.getCategory());
-        existingMedicine.setQuantity(medicine.getQuantity());
-        existingMedicine.setPrice(medicine.getPrice());
-        existingMedicine.setExpiryDate(medicine.getExpiryDate());
-
-        return medicineRepository.save(existingMedicine);
+        return medicine;
     }
 
-    public void deleteMedicine(Long id) {
-        medicineRepository.deleteById(id);
+    // Update Medicine
+    public Medicine updateMedicine(
+            String medicineId,
+            Medicine updatedMedicine) {
+
+        Medicine medicine =
+                medicineRepository.findByMedicineId(
+                        medicineId
+                );
+
+        if (medicine == null) {
+            throw new RuntimeException(
+                    "Medicine Not Found"
+            );
+        }
+
+        medicine.setMedicineName(
+                updatedMedicine.getMedicineName()
+        );
+
+        medicine.setCategory(
+                updatedMedicine.getCategory()
+        );
+
+        medicine.setManufacturer(
+                updatedMedicine.getManufacturer()
+        );
+
+        medicine.setPrice(
+                updatedMedicine.getPrice()
+        );
+
+        medicine.setStockQuantity(
+                updatedMedicine.getStockQuantity()
+        );
+
+
+
+        if (medicine.getStockQuantity() <= 0) {
+
+            medicine.setStatus("OUT_OF_STOCK");
+
+        } else {
+
+            medicine.setStatus("AVAILABLE");
+        }
+
+        return medicineRepository.save(medicine);
     }
 
-    public List<Medicine> searchByMedicineName(String medicineName) {
+    // Search Medicine
+    public List<Medicine> searchMedicine(
+            String medicineName) {
+
         return medicineRepository
-                .findByMedicineNameContainingIgnoreCase(medicineName);
+                .findByMedicineNameContainingIgnoreCase(
+                        medicineName
+                );
     }
 
-    public long getAvailableStockCount() {
-        return medicineRepository.countByQuantityGreaterThan(0);
-    }
+    // Low Stock Medicines
+    public List<Medicine> getLowStockMedicines() {
 
-    public long getLowStockCount() {
-        return medicineRepository.countByQuantityLessThanEqual(10);
-    }
-
-    public long getExpiredMedicinesCount() {
         return medicineRepository
-                .countByExpiryDateBefore(LocalDate.now());
-    }
-
-    public long getTotalMedicinesCount() {
-        return medicineRepository.count();
-    }
-
-    public PharmacyDashboardResponse getDashboardData() {
-
-        PharmacyDashboardResponse response =
-                new PharmacyDashboardResponse();
-
-        response.setTotalMedicines(
-                medicineRepository.count());
-
-        response.setAvailableStock(
-                medicineRepository.countByQuantityGreaterThan(0));
-
-        response.setLowStockMedicines(
-                medicineRepository.countByQuantityLessThanEqual(10));
-
-        response.setExpiredMedicines(
-                medicineRepository.countByExpiryDateBefore(
-                        LocalDate.now()));
-
-        return response;
+                .findByStockQuantityLessThan(
+                        LOW_STOCK_LIMIT
+                );
     }
 }

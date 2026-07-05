@@ -1,11 +1,11 @@
 package com.healthnova.hospitalmanagement.controller;
 
+import com.healthnova.hospitalmanagement.dto.PatientProfileResponse;
 import com.healthnova.hospitalmanagement.entity.Patient;
 import com.healthnova.hospitalmanagement.service.PatientService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/patients")
@@ -15,48 +15,155 @@ public class PatientController {
     @Autowired
     private PatientService patientService;
 
+    // ADD PATIENT
     @PostMapping
-    public Patient addPatient(
+    public ResponseEntity<?> addPatient(
             @RequestBody Patient patient) {
 
-        return patientService.addPatient(patient);
+        try {
+
+            return ResponseEntity.ok(
+                    patientService.addPatient(patient)
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
 
+    // GET ALL PATIENTS
     @GetMapping
-    public List<Patient> getAllPatients() {
+    public ResponseEntity<?> getAllPatients() {
 
-        return patientService.getAllPatients();
+        return ResponseEntity.ok(
+                patientService.getAllPatients()
+        );
     }
 
-    @GetMapping("/{id}")
-    public Patient getPatientById(
-            @PathVariable Long id) {
+    // GET PATIENT BY ID
+    @GetMapping("/{patientId}")
+    public ResponseEntity<?> getPatient(
+            @PathVariable String patientId) {
 
-        return patientService.getPatientById(id);
+        try {
+
+            return ResponseEntity.ok(
+                    patientService.getPatientByPatientId(
+                            patientId
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
 
-    @DeleteMapping("/{id}")
-    public String deletePatient(
-            @PathVariable Long id) {
-
-        return patientService.deletePatient(id);
-    }
-    @PutMapping("/{id}")
-    public Patient updatePatient(
-            @PathVariable Long id,
+    // UPDATE PATIENT
+    @PutMapping("/{patientId}")
+    public ResponseEntity<?> updatePatient(
+            @PathVariable String patientId,
             @RequestBody Patient patient) {
 
-        return patientService.updatePatient(
-                id,
-                patient
-        );
-    }
-    @GetMapping("/search")
-    public List<Patient> searchPatients(
-            @RequestParam String name) {
+        try {
 
-        return patientService.searchPatients(
-                name
-        );
+            return ResponseEntity.ok(
+                    patientService.updatePatient(
+                            patientId,
+                            patient
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
+
+    // DELETE PATIENT
+    @DeleteMapping("/{patientId}")
+    public ResponseEntity<?> deletePatient(
+            @PathVariable String patientId) {
+
+        try {
+
+            patientService.deletePatient(
+                    patientId
+            );
+
+            return ResponseEntity.ok(
+                    "Patient Deleted Successfully"
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
+    }
+
+    // COMPLETE PATIENT PROFILE
+    @GetMapping("/profile/{patientId}")
+    public ResponseEntity<?> getPatientProfile(
+            @PathVariable String patientId) {
+
+        try {
+
+            return ResponseEntity.ok(
+                    patientService.getPatientProfile(
+                            patientId
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
+    }
+
+    // SEARCH PATIENT BY ID
+    @GetMapping("/search/id/{patientId}")
+    public ResponseEntity<?> searchPatientById(
+            @PathVariable String patientId) {
+
+        try {
+
+            return ResponseEntity.ok(
+                    patientService.searchPatientById(
+                            patientId
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
+    }
+
+    // SEARCH PATIENT BY NAME
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<?> searchPatientByName(
+            @PathVariable String name) {
+
+        try {
+
+            return ResponseEntity.ok(
+                    patientService.searchPatientByName(
+                            name
+                    )
+            );
+
+        } catch (Exception e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
+    }
+
 }

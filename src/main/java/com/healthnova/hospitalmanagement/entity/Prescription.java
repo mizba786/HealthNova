@@ -2,11 +2,9 @@ package com.healthnova.hospitalmanagement.entity;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "prescriptions")
 public class Prescription {
 
     @Id
@@ -15,26 +13,21 @@ public class Prescription {
 
     private String prescriptionId;
 
+    private String appointmentId;
+
     private String patientId;
+
     private String patientName;
 
-    private String doctorId;
     private String doctorName;
 
-    private String diagnosis;
+    private String status;
 
-    @Column(length = 2000)
-    private String medicines;
-
-    @Column(length = 1000)
-    private String dosage;
-
-    @Column(length = 1000)
-    private String instructions;
-
-    private LocalDate prescriptionDate;
+    private String dispensedBy;
 
     private LocalDateTime createdAt;
+
+    private LocalDateTime dispensedAt;
 
     public Prescription() {
     }
@@ -44,17 +37,13 @@ public class Prescription {
 
         this.createdAt = LocalDateTime.now();
 
-        if (this.prescriptionDate == null) {
-            this.prescriptionDate = LocalDate.now();
+        if (this.status == null) {
+            this.status = "PENDING";
         }
     }
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getPrescriptionId() {
@@ -63,6 +52,14 @@ public class Prescription {
 
     public void setPrescriptionId(String prescriptionId) {
         this.prescriptionId = prescriptionId;
+    }
+
+    public String getAppointmentId() {
+        return appointmentId;
+    }
+
+    public void setAppointmentId(String appointmentId) {
+        this.appointmentId = appointmentId;
     }
 
     public String getPatientId() {
@@ -81,14 +78,6 @@ public class Prescription {
         this.patientName = patientName;
     }
 
-    public String getDoctorId() {
-        return doctorId;
-    }
-
-    public void setDoctorId(String doctorId) {
-        this.doctorId = doctorId;
-    }
-
     public String getDoctorName() {
         return doctorName;
     }
@@ -97,51 +86,31 @@ public class Prescription {
         this.doctorName = doctorName;
     }
 
-    public String getDiagnosis() {
-        return diagnosis;
+    public String getStatus() {
+        return status;
     }
 
-    public void setDiagnosis(String diagnosis) {
-        this.diagnosis = diagnosis;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
-    public String getMedicines() {
-        return medicines;
+    public String getDispensedBy() {
+        return dispensedBy;
     }
 
-    public void setMedicines(String medicines) {
-        this.medicines = medicines;
-    }
-
-    public String getDosage() {
-        return dosage;
-    }
-
-    public void setDosage(String dosage) {
-        this.dosage = dosage;
-    }
-
-    public String getInstructions() {
-        return instructions;
-    }
-
-    public void setInstructions(String instructions) {
-        this.instructions = instructions;
-    }
-
-    public LocalDate getPrescriptionDate() {
-        return prescriptionDate;
-    }
-
-    public void setPrescriptionDate(LocalDate prescriptionDate) {
-        this.prescriptionDate = prescriptionDate;
+    public void setDispensedBy(String dispensedBy) {
+        this.dispensedBy = dispensedBy;
     }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
+    public LocalDateTime getDispensedAt() {
+        return dispensedAt;
+    }
+
+    public void setDispensedAt(LocalDateTime dispensedAt) {
+        this.dispensedAt = dispensedAt;
     }
 }

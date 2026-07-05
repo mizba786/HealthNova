@@ -6,12 +6,19 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public interface DoctorRepository
-        extends JpaRepository<Doctor, Long> {
+public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 
-    List<Doctor> findByNameContainingIgnoreCase(
-            String name
-    );
+    Doctor findByDoctorId(String doctorId);
+
+    Doctor findByEmail(String email);
+
+    List<Doctor> findByNameContainingIgnoreCase(String name);
+
+    List<Doctor> findBySpecializationContainingIgnoreCase(String specialization);
+
+    List<Doctor> findByDepartment(String department);
+
+    List<Doctor> findByAvailability(String availability);
 
     long countByGender(String gender);
 
@@ -22,5 +29,13 @@ public interface DoctorRepository
     long countByCreatedAtBetween(
             LocalDateTime start,
             LocalDateTime end
+    );
+    List<Doctor> findByDepartmentAndAvailability(
+            String department,
+            String availability
+    );
+    List<Doctor> findByDepartmentAndActiveTrueAndAvailability(
+            String department,
+            String availability
     );
 }

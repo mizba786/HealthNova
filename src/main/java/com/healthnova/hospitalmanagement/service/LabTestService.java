@@ -35,8 +35,8 @@ public class LabTestService {
             return null;
         }
 
-        existingLabTest.setTestId(
-                labTest.getTestId());
+        existingLabTest.setLabTestId(
+                labTest.getLabTestId());
 
         existingLabTest.setPatientId(
                 labTest.getPatientId());
@@ -103,5 +103,11 @@ public class LabTestService {
                         LocalDate.now()));
 
         return response;
+    }
+    public List<LabTest> getLabTestsByPatientId(
+            String patientId) {
+
+        return labTestRepository
+                .findByPatientId(patientId);
     }
 }

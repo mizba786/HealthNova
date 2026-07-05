@@ -18,4 +18,11 @@ public interface LabTestRepository
     long countByStatus(String status);
 
     long countByTestDate(LocalDate testDate);
+    List<LabTest> findByPatientId(
+            String patientId);
+    LabTest findByPatientIdAndTestNameAndTestDate(
+            String patientId,
+            String testName,
+            LocalDate testDate
+    );
 }
