@@ -1,237 +1,145 @@
-Completed Modules
+# 🏥 HealthNova – Hospital Management System
 
-Authentication Module
+HealthNova is a full-stack Hospital Management System developed using Spring Boot, MySQL, and React. It helps hospitals manage patients, doctors, appointments, prescriptions, laboratory services, pharmacy, billing, and administration through a secure role-based system.
 
-- User Registration
-- Email Verification OTP
-- Login
-- Forgot Password
+---
+
+## 🚀 Features
+
+### 🔐 Authentication
+- One-time Super Admin Registration
+- Secure Login with JWT Authentication
+- Forgot Password using OTP
 - Reset Password
 - Change Password
-- JWT Authentication
+- Refresh Token
+- Logout
 
-Admin Module
+### 👨‍💼 Super Admin
+- Dashboard
+- Doctor Management
+- Receptionist Management
+- Lab Technician Management
+- Pharmacy Management
+- Patient Management
 
-- Create First Admin
-- Admin Existence Check
-- Role-Based Access Control
+### 🩺 Doctor Module
+- Doctor Dashboard
+- View Appointments
+- Complete Appointments
+- Add Medical Notes
+- Create Prescriptions
+- Request Lab Tests
+- View Patient History
 
-Patient Module
+### 👩‍💼 Receptionist Module
+- Register Patients
+- Book Appointments
+- Cancel Appointments
+- View Appointment History
 
-- Add Patient
-- Get All Patients
-- Get Patient By ID
-- Update Patient
-- Delete Patient
-- Search Patient
+### 🧪 Laboratory Module
+- View Lab Requests
+- Accept Lab Requests
+- Upload Lab Reports
+- View Lab Reports
+- Laboratory Dashboard
 
-Patient Information
-
-- Patient ID Generation
-- Name
-- Age
-- Gender
-- Phone Number
-- Email
-- Address
-- Blood Group
-- Date Of Birth
-- Emergency Contact
-- Created At
-
-Patient Medical Information
-
-- Allergies
-- Medical History
-- Chronic Diseases
-- Current Medications
-
-Patient Dashboard
-
-- Total Patients
-- Male Patients
-- Female Patients
-- Patients Added Today
-- Patients Added This Month
-- Blood Group Distribution
-- Dashboard Statistics API
-
-Doctor Module
-
-- Add Doctor
-- Get All Doctors
-- Get Doctor By ID
-- Update Doctor
-- Delete Doctor
-- Search Doctor
-
-Doctor Dashboard
-
-- Total Doctors
-- Male Doctors
-- Female Doctors
-- Doctors Added Today
-- Doctors Added This Month
-- Dashboard Statistics API
-
-
-### Appointment Module
-
-- Create Appointment
-- Get All Appointments
-- Get Appointment By ID
-- Update Appointment
-- Delete Appointment
-- Search By Patient Name
-- Search By Doctor Name
-- Search By Appointment ID
-- Search By Status
-- Search By Date
-- Appointment Dashboard
-- Duplicate Slot Validation
-
-### Appointment Statuses
-- PENDING
-- CONFIRMED
-- IN_PROGRESS
-- COMPLETED
-- CANCELLED
-
- ### Billing Module
-
-- Generate Bill
-- View All Bills
-- Get Bill By ID
-- Update Bill
-- Delete Bill
-- Billing Dashboard
-- Total Bills Count
-- Paid Bills Count
-- Pending Bills Count
-- Today's Revenue
-- Monthly Revenue
-- PDF Invoice Generation
-
-### Billing Statuses
-
-- PAID
-- PENDING
-- UNPAID
-
-
-### Prescription Module
-
-- Create Prescription
-- View All Prescriptions
-- Get Prescription By ID
-- Update Prescription
-- Delete Prescription
-- Search By Patient Name
-- Search By Doctor Name
-- Search By Prescription ID
-- Prescription Dashboard
-- Today's Prescriptions Count
-- Prescription PDF Generation
-
-Pharmacy Module
-
-- Add Medicine
-- View All Medicines
-- Get Medicine By ID
-- Update Medicine
-- Delete Medicine
-- Search Medicine By Name
-- Available Stock Tracking
-- Low Stock Alert
-- Expired Medicines Alert
+### 💊 Pharmacy Module
+- View Prescriptions
+- Dispense Medicines
+- View Dispensed History
 - Pharmacy Dashboard
 
-Pharmacy Dashboard
+### 💳 Billing Module
+- Generate Bills
+- View Bills
+- Patient Billing History
+- Billing Dashboard
 
-- Total Medicines
-- Available Stock
-- Low Stock Medicines
-- Expired Medicines
+### 👤 Patient Profile
+- Patient Information
+- Appointment History
+- Medical Notes
+- Prescriptions
+- Prescription Items
+- Lab Requests
+- Lab Reports
+- Billing History
 
-  Reports Module
+---
 
-Dashboard Analytics
+## 🛠️ Tech Stack
 
-- Total Patients
-- Total Doctors
-- Total Appointments
-- Total Bills
-- Total Revenue
-- Total Prescriptions
-- Total Medicines
+### Backend
+- Java 17
+- Spring Boot
+- Spring Security
+- JWT Authentication
+- Maven
+- MySQL
+- Hibernate / JPA
 
-Appointment Reports
+### Frontend
+- React
+- Vite
+- React Router
+- Axios
+- Tailwind CSS
 
-- Today's Appointments
-- Completed Appointments
-- Pending Appointments
-- Cancelled Appointments
+### Tools
+- IntelliJ IDEA
+- VS Code
+- Postman
+- Git
+- GitHub
 
-Revenue Reports
+---
 
-- Today's Revenue
-- Monthly Revenue
-- Yearly Revenue
+## 📂 Project Structure
 
-Pharmacy Reports
+```
+HealthNova
+├── Backend (Spring Boot)
+└── Frontend (React + Tailwind CSS)
+```
 
-- Low Stock Medicines
-- Expired Medicines
+---
 
-Prescription Reports
+## 🔒 Authentication Flow
 
-- Today's Prescriptions
+```
+Create First Super Admin
+        ↓
+Login
+        ↓
+JWT Authentication
+        ↓
+Role-Based Access
+        ↓
+Dashboard
+```
 
-PDF Export
+---
 
-- Hospital Analytics Report PDF
-- Generated Date
-- Hospital Header
-- Revenue Summary
-- Appointment Summary
-- Prescription Summary
-- Pharmacy Summary
-- Authorized Signature Section
-- Footer Section
+## 📊 Modules
 
-  Lab Management Module
+- Authentication
+- Super Admin
+- Patient
+- Receptionist
+- Doctor
+- Laboratory
+- Pharmacy
+- Billing
+- Patient Profile
 
-Lab Test Management
+---
 
-- Create Lab Test
-- View All Lab Tests
-- Get Lab Test By ID
-- Update Lab Test
-- Delete Lab Test
+## 👩‍💻 Developer
 
-Search Features
+**Shaik Mizba Kousar**
 
-- Search By Patient Name
-- Search By Test Name
+B.Tech – Computer Science & Engineering
 
-Lab Dashboard
-
-- Total Tests
-- Pending Tests
-- Completed Tests
-- Today's Tests
-
-Lab Report PDF
-
-- HealthNova Hospital Header
-- Patient Details
-- Doctor Details
-- Test Details
-- Test Result
-- Test Status
-- Generated Date
-- Authorized Signature
-- Footer Section
-
-
-HealthNova Hospital Management System is a full-stack hospital management application designed to manage patients, doctors, appointments, billing, pharmacy, laboratory records, and administrative operations. The system includes JWT Authentication, Role-Based Access Control, Patient Management, Doctor Management, Dashboard Analytics, and secure REST APIs built using Spring Boot and MySQL.
+---
