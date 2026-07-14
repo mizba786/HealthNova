@@ -135,4 +135,20 @@ public class AppointmentController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+    @PutMapping("/{appointmentId}")
+    public ResponseEntity<?> updateAppointment(
+            @PathVariable String appointmentId,
+            @RequestBody CreateAppointmentRequest request) {
+
+        try {
+            return ResponseEntity.ok(
+                    appointmentService.updateAppointment(
+                            appointmentId,
+                            request
+                    )
+            );
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
 }

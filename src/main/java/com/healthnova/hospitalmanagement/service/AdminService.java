@@ -36,6 +36,11 @@ import com.healthnova.hospitalmanagement.entity.Department;
 import com.healthnova.hospitalmanagement.repository.DepartmentRepository;
 import com.healthnova.hospitalmanagement.dto.AdminDashboardResponse;
 import java.time.LocalDate;
+import com.healthnova.hospitalmanagement.entity.TechnicianLabTest;
+import com.healthnova.hospitalmanagement.repository.TechnicianLabTestRepository;
+import com.healthnova.hospitalmanagement.repository.BillingRepository;
+import com.healthnova.hospitalmanagement.entity.Billing;
+import java.time.LocalDateTime;
 @Service
 public class AdminService {
     @Autowired
@@ -47,10 +52,12 @@ public class AdminService {
     private UserRepository userRepository;
     @Autowired
     private PatientRepository patientRepository;
-
+    @Autowired
+    private TechnicianLabTestRepository technicianLabTestRepository;
     @Autowired
     private AppointmentRepository appointmentRepository;
-
+    @Autowired
+    private BillingRepository billingRepository;
     @Autowired
     private LabRequestRepository labRequestRepository;
     @Autowired
@@ -117,7 +124,9 @@ public class AdminService {
         doctor.setAvailability(
                 request.getAvailability()
         );
-
+        System.out.println("Availability = " + request.getAvailability());
+        System.out.println("Working Hours = " + request.getWorkingHours());
+        System.out.println("Specialization = " + request.getSpecialization());
 // 9:00 AM - 5:00 PM
         doctor.setWorkingHours(
                 request.getWorkingHours()
@@ -501,7 +510,24 @@ public class AdminService {
         labTechnicianRepository.save(
                 technician
         );
+        if (request.getLabTestId() != null &&
+                !request.getLabTestId().isBlank()) {
 
+            TechnicianLabTest technicianLabTest =
+                    new TechnicianLabTest();
+
+            technicianLabTest.setTechnicianId(
+                    technician.getTechnicianId()
+            );
+
+            technicianLabTest.setLabTestId(
+                    request.getLabTestId()
+            );
+
+            technicianLabTestRepository.save(
+                    technicianLabTest
+            );
+        }
         return "Lab Technician Created Successfully";
     }
     // View All Lab Technicians
@@ -1075,7 +1101,11 @@ public class AdminService {
 
 
 
-        medicine.setStatus("ACTIVE");
+        if (request.getStockQuantity() <= 0) {
+            medicine.setStatus("OUT_OF_STOCK");
+        } else {
+            medicine.setStatus("AVAILABLE");
+        }
 
         medicineRepository.save(medicine);
 
@@ -1483,8 +1513,16 @@ public class AdminService {
 
         // Billing module isn't integrated yet,
         // so revenue is 0 for now.
-        dashboard.setTodayRevenue(0.0);
+        LocalDateTime start = LocalDate.now().atStartOfDay();
+        LocalDateTime end = start.plusDays(1);
 
+        double todayRevenue =
+                billingRepository.findByPaidAtBetween(start, end)
+                        .stream()
+                        .mapToDouble(Billing::getTotalAmount)
+                        .sum();
+
+        dashboard.setTodayRevenue(todayRevenue);
         return dashboard;
     }
 }

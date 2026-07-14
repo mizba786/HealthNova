@@ -80,5 +80,12 @@ public class DoctorScheduleController {
                     .body(e.getMessage());
         }
     }
+    @GetMapping("/my-schedule")
+    public ResponseEntity<?> mySchedule() {
+
+        return ResponseEntity.ok(
+                doctorScheduleService.getMySchedule()
+        );
+    }
 
 }

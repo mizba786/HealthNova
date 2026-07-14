@@ -8,16 +8,14 @@ import com.healthnova.hospitalmanagement.repository.LabReportRepository;
 import com.healthnova.hospitalmanagement.repository.LabRequestRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.healthnova.hospitalmanagement.entity.LabTest;
-import com.healthnova.hospitalmanagement.repository.LabTestRepository;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 public class LabReportService {
-    @Autowired
-    private LabTestRepository labTestRepository;
+
     @Autowired
     private LabReportRepository labReportRepository;
 
@@ -28,8 +26,11 @@ public class LabReportService {
     private UserService userService;
 
     // Upload Lab Report
+    // Upload Lab Report
     public LabReport uploadReport(
             UploadLabReportRequest request) {
+
+        System.out.println("===== uploadReport() CALLED =====");
 
         LabRequest labRequest =
                 labRequestRepository.findByRequestId(
@@ -119,69 +120,25 @@ public class LabReportService {
                 LocalDateTime.now()
         );
 
-        labRequest.setStatus(
-                "COMPLETED"
-        );
+        // Update Lab Request Status
+        labRequest.setStatus("COMPLETED");
 
-        labRequestRepository.save(
-                labRequest
-        );
-        LabTest existing =
-                labTestRepository
-                        .findByPatientIdAndTestNameAndTestDate(
-                                labRequest.getPatientId(),
-                                labRequest.getTestName(),
-                                LocalDate.now()
-                        );
+        LabRequest updatedRequest =
+                labRequestRepository.save(labRequest);
 
-        if (existing != null) {
+        System.out.println("========== DEBUG ==========");
+        System.out.println("Request ID : " + updatedRequest.getRequestId());
+        System.out.println("Status : " + updatedRequest.getStatus());
 
-            throw new RuntimeException(
-                    "Lab Test Already Exists"
-            );
-        }
-        LabTest labTest =
-                new LabTest();
-        labTest.setLabTestId(
-                labRequest.getLabTestId()
-        );
+        // Save Lab Report
+        LabReport savedReport =
+                labReportRepository.save(labReport);
 
-        labTest.setPatientId(
-                labRequest.getPatientId()
-        );
+        System.out.println("Lab Report Saved Successfully");
+        System.out.println("===========================");
 
-        labTest.setPatientName(
-                labRequest.getPatientName()
-        );
-
-        labTest.setDoctorName(
-                labRequest.getDoctorName()
-        );
-
-        labTest.setTestName(
-                labRequest.getTestName()
-        );
-
-        labTest.setResult(
-                request.getTestResult()
-        );
-
-        labTest.setStatus(
-                "COMPLETED"
-        );
-
-        labTest.setTestDate(
-                LocalDate.now()
-        );
-
-        labTestRepository.save(
-                labTest
-        );
-        return labReportRepository.save(
-                labReport
-        );
+        return savedReport;
     }
-
     // View All Reports
     public List<LabReport> getAllReports() {
 

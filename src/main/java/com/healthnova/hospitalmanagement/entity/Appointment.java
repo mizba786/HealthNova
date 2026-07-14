@@ -14,7 +14,7 @@ public class Appointment {
     private Long id;
     private String doctorId;
     private String appointmentId;
-
+    private String department;
     private String patientId;
 
     private String patientName;
@@ -116,5 +116,12 @@ public class Appointment {
 
     public void setDoctorId(String doctorId) {
         this.doctorId = doctorId;
+    }
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
     }
 }

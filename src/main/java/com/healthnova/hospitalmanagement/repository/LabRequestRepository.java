@@ -7,7 +7,11 @@ import java.util.List;
 
 public interface LabRequestRepository
         extends JpaRepository<LabRequest, Long> {
-    List<LabRequest> findByAppointmentId(String appointmentId);
+
+    List<LabRequest> findByAppointmentId(
+            String appointmentId
+    );
+
     LabRequest findByRequestId(
             String requestId
     );
@@ -24,10 +28,19 @@ public interface LabRequestRepository
             String status
     );
 
-    long countByStatus(String status);
+    long countByStatus(
+            String status
+    );
+
     LabRequest findByAppointmentIdAndLabTestId(
             String appointmentId,
             String labTestId
+    );
+
+    // ⭐ NEW METHOD
+    List<LabRequest> findByLabTestIdInAndStatus(
+            List<String> labTestIds,
+            String status
     );
 
 }

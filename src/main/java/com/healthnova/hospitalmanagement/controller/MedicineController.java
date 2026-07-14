@@ -79,4 +79,5 @@ public class MedicineController {
                 medicineService.getLowStockMedicines()
         );
     }
+
 }

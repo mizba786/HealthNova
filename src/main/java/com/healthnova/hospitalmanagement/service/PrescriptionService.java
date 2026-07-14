@@ -171,7 +171,7 @@ public class PrescriptionService {
             );
         }
 
-        if (!"ACTIVE".equals(
+        if (!"AVAILABLE".equals(
                 medicine.getStatus())) {
 
             throw new RuntimeException(
@@ -192,25 +192,7 @@ public class PrescriptionService {
                     "Requested Quantity Exceeds Available Stock"
             );
         }
-        if (medicine == null) {
 
-            throw new RuntimeException(
-                    "Medicine Not Found"
-            );
-        }
-        if (!"ACTIVE".equals(
-                medicine.getStatus())) {
-
-            throw new RuntimeException(
-                    "Medicine Is Not Available"
-            );
-        }
-        if (request.getQuantity() <= 0) {
-
-            throw new RuntimeException(
-                    "Invalid Quantity"
-            );
-        }
         PrescriptionItem item =
                 new PrescriptionItem();
 
@@ -404,7 +386,7 @@ public class PrescriptionService {
 
         dashboard.setAvailableMedicines(
                 medicineRepository.findByStatus(
-                        "ACTIVE"
+                        "AVAILABLE"
                 ).size()
         );
         dashboard.setOutOfStockMedicines(

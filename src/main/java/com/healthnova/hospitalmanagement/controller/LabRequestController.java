@@ -87,6 +87,15 @@ public class LabRequestController {
                 labRequestService.getPendingRequests()
         );
     }
+    // In Progress Requests
+    @GetMapping("/in-progress")
+    public ResponseEntity<?> getInProgressRequests() {
+
+        return ResponseEntity.ok(
+                labRequestService.getInProgressRequests()
+        );
+
+    }
     // Accept Lab Request
     @PutMapping("/{requestId}/accept")
     public ResponseEntity<?> acceptRequest(

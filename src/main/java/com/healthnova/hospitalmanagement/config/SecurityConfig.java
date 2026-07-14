@@ -70,7 +70,11 @@ public class SecurityConfig {
                                 "/api/auth/send-verification-otp",
                                 "/api/auth/verify-registration-otp"
                         ).permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/admin/departments")
+                                .hasAnyRole("SUPER_ADMIN", "RECEPTIONIST")
 
+                                .requestMatchers(HttpMethod.GET, "/api/admin/doctors")
+                                .hasAnyRole("SUPER_ADMIN", "RECEPTIONIST")
                         // Admin APIs
                         .requestMatchers("/api/admin/**")
                         .hasRole("SUPER_ADMIN")
@@ -82,11 +86,41 @@ public class SecurityConfig {
                         // Receptionist APIs
                         .requestMatchers("/api/receptionists/**")
                         .hasRole("RECEPTIONIST")
+// Appointment APIs for Receptionist
 
+                                .requestMatchers(HttpMethod.GET,
+                                        "/api/appointments/**")
+                                .hasAnyRole("RECEPTIONIST", "DOCTOR")
+
+                                .requestMatchers(HttpMethod.POST,
+                                        "/api/appointments/book")
+                                .hasRole("RECEPTIONIST")
+
+                                .requestMatchers(HttpMethod.PUT,
+                                        "/api/appointments/cancel/**")
+                                .hasRole("RECEPTIONIST")
                         // Lab APIs
                         .requestMatchers("/api/lab-technicians/**")
                         .hasRole("LAB_TECHNICIAN")
+                                .requestMatchers(HttpMethod.GET,
+                                        "/api/lab-requests/pending")
+                                .hasRole("LAB_TECHNICIAN")
 
+                                .requestMatchers(HttpMethod.PUT,
+                                        "/api/lab-requests/*/accept")
+                                .hasRole("LAB_TECHNICIAN")
+
+                                .requestMatchers(HttpMethod.GET,
+                                        "/api/lab-requests/*")
+                                .hasRole("LAB_TECHNICIAN")
+
+                                .requestMatchers(HttpMethod.POST,
+                                        "/api/lab-reports")
+                                .hasRole("LAB_TECHNICIAN")
+
+                                .requestMatchers(HttpMethod.GET,
+                                        "/api/lab-reports/**")
+                                .hasRole("LAB_TECHNICIAN")
                         .requestMatchers(HttpMethod.POST,
                                 "/api/prescriptions")
                         .hasRole("DOCTOR")
@@ -102,7 +136,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET,
                                 "/api/prescriptions/**")
                         .hasAnyRole("DOCTOR","PHARMACIST")
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/medicines/**")
+                        .hasAnyRole("SUPER_ADMIN","DOCTOR", "PHARMACIST")
                         // Billing APIs
+
                         .requestMatchers("/api/billing/**")
                         .hasRole("BILLING_STAFF")
 

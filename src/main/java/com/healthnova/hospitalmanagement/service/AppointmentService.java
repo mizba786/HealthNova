@@ -367,6 +367,9 @@ public class AppointmentService {
         appointment.setDoctorName(
                 doctor.getName()
         );
+        appointment.setDepartment(
+                doctor.getDepartment()
+        );
 
         appointment.setAppointmentDate(
                 request.getAppointmentDate()
@@ -386,6 +389,52 @@ public class AppointmentService {
 
         appointment.setCreatedAt(
                 LocalDateTime.now()
+        );
+
+        return appointmentRepository.save(
+                appointment
+        );
+    }
+    public Appointment updateAppointment(
+            String appointmentId,
+            CreateAppointmentRequest request) {
+
+        Appointment appointment =
+                appointmentRepository.findByAppointmentId(
+                        appointmentId
+                );
+
+        if (appointment == null) {
+            throw new RuntimeException("Appointment Not Found");
+        }
+
+        Doctor doctor =
+                doctorRepository.findByDoctorId(
+                        request.getDoctorId()
+                );
+
+        appointment.setDoctorId(
+                doctor.getDoctorId()
+        );
+
+        appointment.setDoctorName(
+                doctor.getName()
+        );
+
+        appointment.setDepartment(
+                doctor.getDepartment()
+        );
+
+        appointment.setAppointmentDate(
+                request.getAppointmentDate()
+        );
+
+        appointment.setAppointmentTime(
+                request.getAppointmentTime()
+        );
+
+        appointment.setReason(
+                request.getReason()
         );
 
         return appointmentRepository.save(

@@ -25,7 +25,6 @@ public class Medicine {
     private Integer stockQuantity;
 
 
-
     private String status;
 
     private LocalDateTime createdAt;
@@ -35,12 +34,7 @@ public class Medicine {
 
     @PrePersist
     public void prePersist() {
-
         this.createdAt = LocalDateTime.now();
-
-        if (this.status == null) {
-            this.status =  "ACTIVE";
-        }
     }
 
     public Long getId() {
@@ -108,4 +102,5 @@ public class Medicine {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+
 }

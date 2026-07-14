@@ -5,7 +5,7 @@ import com.healthnova.hospitalmanagement.service.LabTechnicianService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import com.healthnova.hospitalmanagement.dto.CreateLabTechnicianRequest;
 @RestController
 @RequestMapping("/api/lab-technicians")
 @CrossOrigin("*")
@@ -17,10 +17,10 @@ public class LabTechnicianController {
     // Register Lab Technician
     @PostMapping
     public ResponseEntity<?> registerLabTechnician(
-            @RequestBody LabTechnician technician) {
+            @RequestBody CreateLabTechnicianRequest request) {
 
         return ResponseEntity.ok(
-                labTechnicianService.registerLabTechnician(technician)
+                labTechnicianService.registerLabTechnician(request)
         );
     }
 

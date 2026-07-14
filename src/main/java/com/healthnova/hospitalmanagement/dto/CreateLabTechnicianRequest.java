@@ -22,6 +22,9 @@ public class CreateLabTechnicianRequest {
 
     private String address;
 
+    // Assigned Lab Test
+    private String labTestId;
+
     public CreateLabTechnicianRequest() {
     }
 
@@ -103,5 +106,13 @@ public class CreateLabTechnicianRequest {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public String getLabTestId() {
+        return labTestId;
+    }
+
+    public void setLabTestId(String labTestId) {
+        this.labTestId = labTestId;
     }
 }

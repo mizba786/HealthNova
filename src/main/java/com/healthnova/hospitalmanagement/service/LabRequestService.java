@@ -14,14 +14,23 @@ import org.springframework.stereotype.Service;
 import com.healthnova.hospitalmanagement.entity.User;
 import java.time.LocalDateTime;
 import java.util.List;
+import com.healthnova.hospitalmanagement.entity.TechnicianLabTest;
+import com.healthnova.hospitalmanagement.entity.LabTechnician;
+import com.healthnova.hospitalmanagement.repository.TechnicianLabTestRepository;
+import com.healthnova.hospitalmanagement.repository.LabTechnicianRepository;
 
+import java.util.stream.Collectors;
 @Service
 public class LabRequestService {
     @Autowired
     private UserService userService;
     @Autowired
     private LabRequestRepository labRequestRepository;
+    @Autowired
+    private TechnicianLabTestRepository technicianLabTestRepository;
 
+    @Autowired
+    private LabTechnicianRepository labTechnicianRepository;
     @Autowired
     private AppointmentRepository appointmentRepository;
 
@@ -199,11 +208,70 @@ public class LabRequestService {
     // Pending Requests
     public List<LabRequest> getPendingRequests() {
 
-        return labRequestRepository.findByStatus(
+        User loggedInUser = userService.getLoggedInUser();
+
+        LabTechnician technician =
+                labTechnicianRepository.findByEmail(
+                        loggedInUser.getEmail()
+                );
+
+        if (technician == null) {
+            return List.of();
+        }
+
+        List<TechnicianLabTest> assignments =
+                technicianLabTestRepository.findByTechnicianId(
+                        technician.getTechnicianId()
+                );
+
+        if (assignments.isEmpty()) {
+            return List.of();
+        }
+
+        List<String> labTestIds =
+                assignments.stream()
+                        .map(TechnicianLabTest::getLabTestId)
+                        .collect(Collectors.toList());
+
+        return labRequestRepository.findByLabTestIdInAndStatus(
+                labTestIds,
                 "PENDING"
         );
     }
+    // In Progress Requests
+    public List<LabRequest> getInProgressRequests() {
 
+        User loggedInUser =
+                userService.getLoggedInUser();
+
+        LabTechnician technician =
+                labTechnicianRepository.findByEmail(
+                        loggedInUser.getEmail()
+                );
+
+        if (technician == null) {
+            return List.of();
+        }
+
+        List<TechnicianLabTest> assignments =
+                technicianLabTestRepository.findByTechnicianId(
+                        technician.getTechnicianId()
+                );
+
+        if (assignments.isEmpty()) {
+            return List.of();
+        }
+
+        List<String> labTestIds =
+                assignments.stream()
+                        .map(TechnicianLabTest::getLabTestId)
+                        .collect(Collectors.toList());
+
+        return labRequestRepository.findByLabTestIdInAndStatus(
+                labTestIds,
+                "IN_PROGRESS"
+        );
+    }
     // Accept Request
     public LabRequest acceptRequest(
             String requestId) {
@@ -214,39 +282,50 @@ public class LabRequestService {
                 );
 
         if (request == null) {
-
             throw new RuntimeException(
                     "Lab Request Not Found"
             );
         }
 
-        if ("IN_PROGRESS".equals(
-                request.getStatus())) {
-
-            throw new RuntimeException(
-                    "Request Already Accepted"
-            );
-        }
-
-        if ("COMPLETED".equals(
-                request.getStatus())) {
-
-            throw new RuntimeException(
-                    "Report Already Uploaded"
-            );
-        }
-
-        request.setStatus(
-                "IN_PROGRESS"
-        );
         User loggedInUser =
                 userService.getLoggedInUser();
 
+        LabTechnician technician =
+                labTechnicianRepository.findByEmail(
+                        loggedInUser.getEmail()
+                );
+
+        if (technician == null) {
+            throw new RuntimeException(
+                    "Lab Technician Not Found"
+            );
+        }
+
+        TechnicianLabTest assignment =
+                technicianLabTestRepository
+                        .findByTechnicianIdAndLabTestId(
+                                technician.getTechnicianId(),
+                                request.getLabTestId()
+                        );
+
+        if (assignment == null) {
+            throw new RuntimeException(
+                    "You are not assigned to this Lab Test"
+            );
+        }
+
+        if (!"PENDING".equals(request.getStatus())) {
+            throw new RuntimeException(
+                    "Request cannot be accepted"
+            );
+        }
+
+        request.setStatus("IN_PROGRESS");
+
         request.setTechnicianName(
-                loggedInUser.getName()
+                technician.getName()
         );
-        return labRequestRepository.save(
-                request
-        );
+
+        return labRequestRepository.save(request);
     }
 }
